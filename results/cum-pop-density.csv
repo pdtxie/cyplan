@@ -1,0 +1,109 @@
+station,within_minutes,block_groups,population,land_km2,density_per_km2
+All stations,5,15,15323,2.84,5395.0
+All stations,10,55,58073,9.05,6414.0
+All stations,15,118,139291,22.3,6246.0
+All stations,20,174,214612,35.91,5976.0
+All stations,25,232,290173,47.7,6083.0
+All stations,30,269,333572,58.22,5730.0
+All stations,35,302,376602,66.64,5651.0
+All stations,40,326,404888,75.12,5390.0
+All stations,45,360,446962,87.58,5103.0
+12th St/Oakland,5,3,2283,0.37,6210.0
+12th St/Oakland,10,7,7102,0.8,8843.0
+12th St/Oakland,15,9,8991,1.44,6227.0
+12th St/Oakland,20,11,11089,1.86,5956.0
+12th St/Oakland,25,11,11089,1.86,5956.0
+12th St/Oakland,30,12,11143,3.13,3559.0
+12th St/Oakland,35,12,11143,3.13,3559.0
+12th St/Oakland,40,12,11143,3.13,3559.0
+12th St/Oakland,45,12,11143,3.13,3559.0
+19th St/Oakland,5,2,2624,0.57,4613.0
+19th St/Oakland,10,7,6999,0.95,7406.0
+19th St/Oakland,15,12,14247,1.81,7861.0
+19th St/Oakland,20,18,21447,2.66,8063.0
+19th St/Oakland,25,25,32010,4.11,7790.0
+19th St/Oakland,30,28,34886,4.76,7328.0
+19th St/Oakland,35,31,38484,5.23,7361.0
+19th St/Oakland,40,33,40940,5.57,7346.0
+19th St/Oakland,45,36,43172,6.19,6971.0
+Ashby,5,1,1251,0.26,4844.0
+Ashby,10,8,7962,1.21,6571.0
+Ashby,15,16,18249,2.88,6343.0
+Ashby,20,24,27746,4.53,6124.0
+Ashby,25,30,36291,5.92,6130.0
+Ashby,30,30,36291,5.92,6130.0
+Ashby,35,30,36291,5.92,6130.0
+Ashby,40,30,36291,5.92,6130.0
+Ashby,45,30,36291,5.92,6130.0
+Coliseum,5,1,2670,0.32,8224.0
+Coliseum,10,1,2670,0.32,8224.0
+Coliseum,15,6,9291,1.72,5416.0
+Coliseum,20,8,13721,2.66,5166.0
+Coliseum,25,15,23547,4.55,5170.0
+Coliseum,30,21,31128,5.62,5541.0
+Coliseum,35,32,46336,9.38,4941.0
+Coliseum,40,40,55862,11.02,5070.0
+Coliseum,45,55,76614,19.18,3995.0
+Downtown Berkeley,5,2,1192,0.2,5910.0
+Downtown Berkeley,10,9,7233,0.94,7701.0
+Downtown Berkeley,15,17,21404,2.32,9243.0
+Downtown Berkeley,20,24,33270,5.02,6627.0
+Downtown Berkeley,25,30,42271,5.66,7472.0
+Downtown Berkeley,30,34,45744,6.42,7126.0
+Downtown Berkeley,35,38,51002,8.21,6211.0
+Downtown Berkeley,40,38,51002,8.21,6211.0
+Downtown Berkeley,45,40,53555,9.07,5904.0
+Fruitvale,5,0,0,0.0,
+Fruitvale,10,1,2456,0.22,11178.0
+Fruitvale,15,7,11146,1.84,6050.0
+Fruitvale,20,13,19633,2.82,6973.0
+Fruitvale,25,27,37668,5.19,7259.0
+Fruitvale,30,36,51235,8.31,6165.0
+Fruitvale,35,45,63174,9.79,6450.0
+Fruitvale,40,52,71872,12.67,5674.0
+Fruitvale,45,63,85615,14.78,5792.0
+Lake Merritt,5,2,1900,0.2,9664.0
+Lake Merritt,10,7,5745,1.01,5663.0
+Lake Merritt,15,12,10100,1.69,5987.0
+Lake Merritt,20,15,13915,2.0,6948.0
+Lake Merritt,25,19,17815,2.35,7589.0
+Lake Merritt,30,24,25439,3.1,8209.0
+Lake Merritt,35,30,32466,4.02,8077.0
+Lake Merritt,40,32,34450,4.44,7755.0
+Lake Merritt,45,34,36145,4.74,7627.0
+MacArthur,5,1,795,0.14,5623.0
+MacArthur,10,4,5810,0.85,6868.0
+MacArthur,15,13,14654,2.59,5656.0
+MacArthur,20,22,26401,4.49,5886.0
+MacArthur,25,26,31344,5.11,6133.0
+MacArthur,30,29,33896,5.46,6206.0
+MacArthur,35,29,33896,5.46,6206.0
+MacArthur,40,29,33896,5.46,6206.0
+MacArthur,45,29,33896,5.46,6206.0
+North Berkeley,5,0,0,0.0,
+North Berkeley,10,5,5913,1.1,5359.0
+North Berkeley,15,10,12059,2.21,5456.0
+North Berkeley,20,16,19096,3.6,5298.0
+North Berkeley,25,22,25563,4.88,5240.0
+North Berkeley,30,26,29388,6.73,4366.0
+North Berkeley,35,26,29388,6.73,4366.0
+North Berkeley,40,29,32448,7.61,4263.0
+North Berkeley,45,29,32448,7.61,4263.0
+Rockridge,5,1,1233,0.27,4641.0
+Rockridge,10,4,4808,1.13,4252.0
+Rockridge,15,8,11087,2.21,5011.0
+Rockridge,20,13,17594,3.73,4720.0
+Rockridge,25,17,21875,5.52,3959.0
+Rockridge,30,19,23722,6.22,3812.0
+Rockridge,35,19,23722,6.22,3812.0
+Rockridge,40,21,26284,8.54,3079.0
+Rockridge,45,22,27383,8.95,3059.0
+West Oakland,5,2,1375,0.52,2667.0
+West Oakland,10,2,1375,0.52,2667.0
+West Oakland,15,8,8063,1.59,5062.0
+West Oakland,20,10,10700,2.55,4204.0
+West Oakland,25,10,10700,2.55,4204.0
+West Oakland,30,10,10700,2.55,4204.0
+West Oakland,35,10,10700,2.55,4204.0
+West Oakland,40,10,10700,2.55,4204.0
+West Oakland,45,10,10700,2.55,4204.0
