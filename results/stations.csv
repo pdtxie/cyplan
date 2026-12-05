@@ -1,0 +1,12 @@
+station,block_groups,households,median_walk_minutes,vehicle_available_pct,slope_pp_per_10min
+North Berkeley,29,14077,19.2,87.0,3.7
+Downtown Berkeley,40,18761,17.9,67.5,12.9
+Ashby,30,15233,14.4,86.2,5.0
+MacArthur,29,16727,17.5,81.7,-1.0
+Rockridge,22,11691,16.8,90.3,3.9
+19th St/Oakland,36,23368,19.8,73.8,13.5
+12th St/Oakland,12,6067,8.2,55.0,14.6
+Lake Merritt,34,17484,22.9,77.4,6.2
+West Oakland,10,4385,11.6,72.1,-0.8
+Fruitvale,63,28078,28.8,86.7,1.8
+Coliseum,55,23773,33.1,86.4,1.2
