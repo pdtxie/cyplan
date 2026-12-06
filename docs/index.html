@@ -1,1 +1,333 @@
-<h3>hi</h3>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The BART Accessibility Gap</title>
+  <style>
+:root {
+  --text: #1f2328;
+  --muted: #59636e;
+  --border: #d1d9e0;
+  --subtle: #f6f8fa;
+  --white: #ffffff;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --max: 1100px;
+  --prose: 740px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; font-family: var(--font); font-size: 16px; line-height: 1.6; color: var(--text); background: var(--white); }
+img { max-width: 100%; display: block; }
+h1, h2, h3, h4 { color: var(--text); }
+p { margin: 0 0 16px; }
+
+/* nav bar */
+.site-nav { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 1px solid var(--border); }
+.site-nav .inner {
+  max-width: var(--max); margin: 0 auto; padding: 0 24px; min-height: 56px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand { font-weight: 600; font-size: 16px; color: var(--text); text-decoration: none; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; flex-wrap: wrap; }
+.site-nav a.link { display: block; padding: 6px 10px; border-radius: 6px; font-size: 14px; color: var(--muted); text-decoration: none; }
+.site-nav a.link:hover { color: var(--text); background: var(--subtle); }
+.site-nav a.link.active { color: var(--text); font-weight: 600; background: var(--subtle); }
+
+/* header */
+.hero { padding: 64px 24px 40px; border-bottom: 1px solid var(--border); }
+.hero .inner { max-width: var(--max); margin: 0 auto; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+.hero h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.15; font-weight: 600; margin: 0 0 16px; }
+.hero h1 em { font-style: normal; }
+.hero .lede { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0; }
+.byline { margin-top: 28px; font-size: 15px; color: var(--muted); }
+.byline strong { color: var(--text); font-weight: 600; }
+
+/* sections */
+main { padding: 0 24px 24px; }
+section.block { max-width: var(--max); margin: 0 auto; padding: 56px 0 16px; border-bottom: 1px solid var(--border); }
+section.block:last-of-type { border-bottom: none; }
+.prose { max-width: var(--prose); }
+.kicker { margin-bottom: 4px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.kicker .n::after { content: "."; margin-right: 6px; }
+h2 { font-size: 30px; line-height: 1.25; font-weight: 600; margin: 0 0 20px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+h3 { font-size: 20px; font-weight: 600; margin: 36px 0 10px; }
+h4 { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+
+/* lists */
+li { margin-bottom: 4px; }
+li ul { margin-top: 4px; }
+
+/* notes */
+.note { border-left: 3px solid var(--border); padding: 4px 16px; margin: 24px 0; color: var(--muted); }
+.note p:last-child { margin: 0; }
+.note b { color: var(--text); }
+
+/* figures */
+figure { margin: 28px 0; }
+figure img { margin: 0 auto; border: 1px solid var(--border); border-radius: 6px; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+figcaption b { color: var(--text); margin-right: 4px; }
+
+/* tables */
+.table-wrap { overflow-x: auto; margin: 16px 0 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px 13px; text-align: left; border: 1px solid var(--border); }
+th { font-weight: 600; background: var(--subtle); }
+tbody tr:nth-child(even) { background: var(--subtle); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+td b { font-weight: 600; }
+.table-note { font-size: 13px; color: var(--muted); margin: 0 0 24px; }
+
+pre { font-family: var(--mono); font-size: 13.6px; background: var(--subtle); border-radius: 6px; padding: 16px; overflow-x: auto; line-height: 1.45; }
+:not(pre) > code { font-family: var(--mono); font-size: 85%; background: rgba(129,139,152,.12); padding: .2em .4em; border-radius: 6px; }
+
+footer { border-top: 1px solid var(--border); color: var(--muted); padding: 28px 24px; font-size: 13px; margin-top: 48px; }
+footer .inner { max-width: var(--max); margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+footer strong { color: var(--text); font-weight: 600; }
+
+@media (max-width: 820px) {
+    .site-nav ul { display: none; }
+}
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <div class="inner">
+      <a class="brand" href="#top">BART Accessibility Gap</a>
+      <ul>
+        <li><a class="link" href="#intro">Introduction</a></li>
+        <li><a class="link" href="#methods">Methods</a></li>
+        <li><a class="link" href="#results">Results</a></li>
+        <li><a class="link" href="#next">Next Steps</a></li>
+        <li><a class="link" href="#repro">Reproducibility</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- hero -->
+  <header class="hero" id="top">
+    <div class="inner">
+      <p class="eyebrow">CP101 Project: Track B (GitHub Pages)</p>
+      <h1>The BART <em>Accessibility</em> Gap</h1>
+      <p class="lede">How accessible is BART via true walking distance, compared to areas with high population density? Are there dense areas that are not well served by BART stations?</p>
+      <p class="byline"><strong>Tim Xie, Cyrus McSwain, Berge Sievers, Michael Xie</strong><br>Group 7, Fall 2026</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. introduction -->
+    <section class="block" id="intro">
+      <div class="kicker"><span class="n">1</span><span>Introduction</span></div>
+      <h2>Supporting questions</h2>
+
+      <p class="prose"><b>Main question:</b> How does pedestrian accessibility to BART stations vary across Berkeley and Oakland, and how does the population served at different walking-time thresholds differ by residential density and household vehicle availability?</p>
+
+      <ol class="prose">
+        <li>Which neighbourhoods have high residential density? Which areas have limited walking access to BART? Do they overlap?</li>
+        <li>How does walking accessibility differ between households with and without vehicles?</li>
+        <li>How many residents live within 5, 10, 15, and 20 minutes of a BART station?</li>
+        <li>Are there noticeable difference between areas near Berkeley, as compared to Oakland? Are there underlying reasons for these differences?</li>
+      </ol>
+
+      <div class="prose">
+        <h3>Study area</h3>
+        <p> The population we are studying is households in Berkeley and Oakland, through 2020-2024 via the ACS dataset from those years and also current OpenStreetMap pedestrian data. Our results depend on using block groups as the unit; depending on the size of the block group, different households within the group may have different walking times. Also, vehicle availability is a block-group average, so any conclusions we make are a generalization of the entire block group.</p>
+        <p>Stations studied: North Berkeley, Downtown Berkeley, Ashby, MacArthur, Rockridge, 19th St, 12th St, Lake Merritt, West Oakland, Fruitvale, Coliseum</p>
+        <p><strong>Main takeaway</strong>: </p>
+      </div>
+    </section>
+
+    <!-- 2. methods -->
+    <section class="block" id="methods">
+      <div class="kicker"><span class="n">2</span><span>Data &amp; Methods</span></div>
+      <h2>From street network to walking time</h2>
+      <p class="prose">Berkeley &amp; Oakland · BART entrances · OSM streets · 2020–2024 ACS block groups</p>
+
+      <ol class="prose">
+        <li><b>Inputs</b>
+          <ul>
+            <li>BART station entrances (bart.gov)</li>
+            <li>Pedestrian street network (OSM / OSMnx)</li>
+            <li>Population &amp; vehicle access (ACS / Census)</li>
+            <li>Geographic Boundaries (census)</li>
+          </ul>
+        </li>
+        <li><b>Route</b>
+          <ul>
+            <li>Shortest walking path, resident origin to compute nearest reachable entrance</li>
+            <li>NetworkX routing at 4.5 km/h</li>
+          </ul>
+        </li>
+        <li><b>Classify &amp; Join</b>
+          <ul>
+            <li>Bin into 0–5 / 5–10 / 10–15 / 15–20 / 20+ min bands</li>
+            <li>Join to population &amp; zero-vehicle households</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="prose">
+        <h3>Cleaning the data</h3>
+        <p>To clean our data, we modified all of our original datasets. For BART entrances, we reduced 132 entrances to 40 entrances at our 11 selected stations in Berkeley and Oakland. For ACS population and vehicle availability, we added owner and renter households with no vehicle before subtracting them from total households to get households with at least one vehicle, before matching 453 out of the 1134 total rows in Alameda to our two target cities. For TIGER city boundaries, we kept Berkeley and Oakland, and we kept block groups from TIGER block groups whose representative points are inside either city, within 3 km of a selected entrance, and have more than zero households. The final filter selects 360 final cells after keeping estimated walks of 45 minutes or less. Land area is used to calculate population density. Finally, for OpenStreetMap, we kept only the usable paths near the stations, built a walking graph, and used the pace of 75 meters/minute to find route distances. We ended up with a graph with 69,387 nodes and 198,792 directed edges.</p>
+
+        <h3>Joining and summarizing</h3>
+        <p>To modify our data, we joined the ACS population and vehicle-availability data to block-group boundaries. We estimated walking time from each block group to a few stations (via eyeballing) using the walking network, and then assigned it to the nearest station by walking time. We ended up with 360 final block groups with 11 station-summary rows, 48 near vs. far vehicle comparison rows, 108 cumulative population rows, and 9 household walking-time bands.</p>
+        <p>We then grouped walking times into five-minute bands and compared the share and number of households with and without a vehicle. We also calculated the total population within each walking-time cutoff.</p>
+        <div class="note">
+          <p><b>Limitation.</b> A limitation of the data we used is that block-group data (in the 2020-2024 ACS data) describes entire areas, rather than individual households. Thus, walking times and vehicle counts are estimates and not precise calculations for each individual (household).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. results -->
+    <section class="block" id="results">
+      <div class="kicker"><span class="n">3</span><span>Results</span></div>
+      <h2>4 Key takeaways</h2>
+      <p class="prose">Across our visualizations and figures, we have 4 main takeaways. First, population density around the stations are not even. Second, the proportion of vehicle ownership increases overall as distance to a station increases, aligning with our original hypothesis. Third, vehicle availability does show some different patterns when looking at individual stations, with some stations showing inverse relationships. Finally, we noticed a large limitation in our data pertaining to block groups, motivating further research.</p>
+
+      <h3>Population density around stations is uneven</h3>
+      <p class="prose">We notice that despite population density amongst stations is uneven; looking at 12Th St/Oakland or West Oakland vs. Downtown Berkeley, Fruitvale, or Coliseum in particular, population density stays relatively the same past 10 minutes for the first 2 stations, whereas for the latter 3 it increases significantly. This could be due to limitations in how we measure distance: Fruitvale and Coliseum are more spread out, so the population density is able to catch more block groups since the surrounding neighborhoods are not split between the stations. Another potential reason for this difference could be the surrounding geography of the station. West Oakland is close to the Bay and the Port of Oakland, where there is little residential population in comparison to a station like Downtown Berkeley, where there will be people residing as walking-time to the station increases.</p>
+
+      <figure>
+        <img src="images/cum-pop-per-station.png" alt="Cumulative population by walking time for each station">
+        <figcaption><b>Figure 1.</b> Cumulative population of each block by nearest distance to BART station, for each station.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/cum-pop-all.png" alt="Cumulative population and density by walking time, all stations">
+        <figcaption><b>Figure 2.</b> Cumulative population of each block by nearest distance to BART station. The cumulative totals count whole block groups when their representative point falls within a cutoff. Density is the combined population divided by the combined land area of those block groups.</figcaption>
+      </figure>
+
+      <h3>Households with and without a vehicle</h3>
+      <p class="prose">Looking at the household data, our initial hypothesis that closer stations are less likely to have a car is confirmed. Table one shows that the share of people with no vehicle drops considerably after a 20–25 minute walking distance to a BART station. This is likely due to the inaccesibility and distance to walking to a BART station; while many people need transportation to work and run daily errands, not living close to a station forces citizens to rely on other modes of transportation such as personal vehicles. That being said, the percentage of people with no vehicles is still above 10% amongst populations that live 40-45 minutes from stations, so a future point of research could be looking at other modes of transporation such as bikes, e-bikes, and scooters, and seeing how they compare with walking distance from BART.</p>
+
+      <figure>
+        <img src="images/households.png" alt="Stacked bar chart of households with and without a vehicle by walking-time band">
+        <figcaption><b>Figure 3.</b> Number of households with no vehicle, and with at least one vehicle, for each walking time bucket to nearest BART station.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Walk to station</th><th class="n">With a vehicle</th><th class="n">No vehicle</th><th class="n">Share with no vehicle</th></tr></thead>
+          <tbody>
+            <tr><td>0–5 min</td><td class="n">4,479</td><td class="n">2,687</td><td class="n">37.5%</td></tr>
+            <tr><td>5–10 min</td><td class="n">14,484</td><td class="n">6,884</td><td class="n">32.2%</td></tr>
+            <tr><td>10–15 min</td><td class="n">26,281</td><td class="n">8,004</td><td class="n">23.3%</td></tr>
+            <tr><td>15–20 min</td><td class="n">24,589</td><td class="n">5,700</td><td class="n">18.8%</td></tr>
+            <tr><td>20–25 min</td><td class="n">25,014</td><td class="n">5,213</td><td class="n">17.2%</td></tr>
+            <tr><td>25–30 min</td><td class="n">13,884</td><td class="n">2,019</td><td class="n">12.7%</td></tr>
+            <tr><td>30–35 min</td><td class="n">13,136</td><td class="n">1,930</td><td class="n">12.8%</td></tr>
+            <tr><td>35–40 min</td><td class="n">9,360</td><td class="n">1,300</td><td class="n">12.2%</td></tr>
+            <tr><td>40–45 min</td><td class="n">13,196</td><td class="n">1,484</td><td class="n">10.1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Table 1. Households by walking-time band. Share = no-vehicle households ÷ all households in the band.</p>
+
+      <h3>Vehicle availability vs. walking time</h3>
+      <p class="prose">We also see that the percentage of households with a vehicle and walking time to the nearest station in minutes are positively correlated overall, but show some different patterns when split by station. Focusing on West Oakland in particular, we see that there is a slight negative relationship between households with vehicles and walking time to nearest station. A potential explanation for this phenomenon could be that the people who live furthest from West Oakland actually live in more metropolitan areas, so they are able to walk to work rather than having to rely on personal vehicles, like someone living far from Downtown Berkeley in the Berkeley hills would need.</p>
+
+      <figure>
+        <img src="images/vehicle-all.png" alt="Scatterplot of vehicle availability against walking time with regression line">
+        <figcaption><b>Figure 4.</b> Scatterplot of vehicle availability in households (%) to walking time to nearest station, with regression line.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/vehicle-per-station.png" alt="Scatterplots of vehicle availability against walking time for each station">
+        <figcaption><b>Figure 5.</b> Scatterplot of vehicle availability in households (%) to walking time to nearest station, for each station separately, with regression line.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Station</th><th class="n">Block groups</th><th class="n">Households</th><th class="n">Median walk</th><th class="n">Vehicle available</th><th class="n">Change per +10 min</th></tr></thead>
+          <tbody>
+            <tr><td><b>North Berkeley</b></td><td class="n">29</td><td class="n">14,077</td><td class="n">19.2 min</td><td class="n">87.0%</td><td class="n">+3.7 pp</td></tr>
+            <tr><td><b>Downtown Berkeley</b></td><td class="n">40</td><td class="n">18,761</td><td class="n">17.9 min</td><td class="n">67.5%</td><td class="n">+12.9 pp</td></tr>
+            <tr><td><b>Ashby</b></td><td class="n">30</td><td class="n">15,233</td><td class="n">14.4 min</td><td class="n">86.2%</td><td class="n">+5.0 pp</td></tr>
+            <tr><td><b>MacArthur</b></td><td class="n">29</td><td class="n">16,727</td><td class="n">17.5 min</td><td class="n">81.7%</td><td class="n">−1.0 pp</td></tr>
+            <tr><td><b>Rockridge</b></td><td class="n">22</td><td class="n">11,691</td><td class="n">16.8 min</td><td class="n">90.3%</td><td class="n">+3.9 pp</td></tr>
+            <tr><td><b>19th St/Oakland</b></td><td class="n">36</td><td class="n">23,368</td><td class="n">19.8 min</td><td class="n">73.8%</td><td class="n">+13.5 pp</td></tr>
+            <tr><td><b>12th St/Oakland</b></td><td class="n">12</td><td class="n">6,067</td><td class="n">8.2 min</td><td class="n">55.0%</td><td class="n">+14.6 pp</td></tr>
+            <tr><td><b>Lake Merritt</b></td><td class="n">34</td><td class="n">17,484</td><td class="n">22.9 min</td><td class="n">77.4%</td><td class="n">+6.2 pp</td></tr>
+            <tr><td><b>West Oakland</b></td><td class="n">10</td><td class="n">4,385</td><td class="n">11.6 min</td><td class="n">72.1%</td><td class="n">−0.8 pp</td></tr>
+            <tr><td><b>Fruitvale</b></td><td class="n">63</td><td class="n">28,078</td><td class="n">28.8 min</td><td class="n">86.7%</td><td class="n">+1.8 pp</td></tr>
+            <tr><td><b>Coliseum</b></td><td class="n">55</td><td class="n">23,773</td><td class="n">33.1 min</td><td class="n">86.4%</td><td class="n">+1.2 pp</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Table 2. Station summary. The last column is the household-weighted change in vehicle availability for every 10 extra minutes of walking.</p>
+
+      <h3>Walking time to the nearest station</h3>
+      <p class="prose">Finally, we produced a heatmap of walking time to nearest BART station, which just shows how spread out the BART stations are and the sizes of the blocks from the TIGER/Line 2024 dataset. While we did note the distance between Fruitvale and Coliseum in comparison to the other stations, we also wanted to note the larger blocks next to Coliseum and Fruitvale. These blocks are quite large, which may cause population counts to rise higher for the 30-45 walking-time distances, further contributing to the uneven pattern we noted above in the population density around stations. </p>
+
+      <figure>
+        <img src="images/walking-times.png" alt="Map of Berkeley and Oakland block groups shaded by walking time to the nearest BART station" style="max-height: 760px;">
+        <figcaption><b>Figure 6.</b> Walking time for each census block to the nearest BART station, using pedestrian street network, and rough walking speed of 4.5km/hr.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 4. next steps -->
+    <section class="block" id="next">
+      <div class="kicker"><span class="n">4</span><span>Next Steps</span></div>
+      <h2>An interactive 3D accessibility map</h2>
+      <p class="prose">We aim to build an interactive map with sliders on walking time, showing:</p>
+
+      <ul class="prose">
+        <li>Dense neighborhoods with limited walking access</li>
+        <li>Access gap between car-owning and car-free households</li>
+        <li>Residents within 5 / 10 / 15 / 20 minutes of BART</li>
+        <li>How density shifts across each threshold</li>
+      </ul>
+
+      <div class="note prose">
+        <p>Car free households depend most on transit. We want to see where there exists gaps between population density and accessible BART stations by foot. We’ll wish to compute metrics/statistics on areas that are most underserved.</p>
+      </div>
+
+      <h3>Open questions</h3>
+      <ol class="prose">
+        <li><b>Granularity.</b> We understand that block-group level vehicle data might not be detailed enough to investigate a walking-time threshold due to factors such as uneven vehicle possession, or only certain buildings in the block having parking garages. How might we find more granular data or work to overcome this hurdle?</li>
+        <li><b>Thresholds.</b> What would be a reasonable way to decide if a threshold exists or not, rather than looking only at the charts or doing clustering?</li>
+        <li><b>Station assignment.</b> Is assigning each block group to its nearest station based on walking time appropriate for the station-by-station comparison, or should we include any personal factors such as cost of travel, stops made on the way to the station, or riding with a friend? If so, how should we quantify these metrics?</li>
+      </ol>
+    </section>
+
+    <!-- 5. reproducibility -->
+    <section class="block" id="repro">
+      <div class="kicker"><span class="n">5</span><span>Reproducibility</span></div>
+      <h2>On local devices</h2>
+      <div class="prose">
+        <p>The repository has a <code>uv</code> environment set up with Python 3.12. The notebook at <code>notebooks/main.ipynb</code> downloads all the necessary datasets. Cells can be run in order without additional downloads or failures.</p>
+<pre>uv venv --python 3.12
+uv pip install --python .venv/bin/python -r requirements.txt</pre>
+        <p>The figures/images are found under <code>images/</code> and includes one map (the walking time to BART station map) along with 5 charts. The descriptions can be found in the notebook under each figure.</p>
+        <p>The result csvs can be found under <code>results/</code> but are more readable in the notebook itself.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="inner">
+      <div><strong>The BART Accessibility Gap</strong>: Tim Xie, Cyrus McSwain, Berge Sievers, Michael Xie</div>
+      <div>Group 7, Fall 2026</div>
+    </div>
+  </footer>
+
+  <script>
+    const links = document.querySelectorAll('.site-nav a.link');
+    const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>
