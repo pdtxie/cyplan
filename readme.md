@@ -1,17 +1,14 @@
-# Cyplan 101 midterm submission
+# The BART accessibility gap
 
 Group 7, Tim Xie, Cyrus McSwain, Berge Sievers, and Michael Xie.
 
-Walking time to BART and vehicle availability.
+We compare straight-line and walking-network access to 11 BART stations in Oakland and Berkeley, then use ACS data to describe where households without a vehicle live.
 
-This repo has a uv environment setup, using Python 3.12.
+Install the Python 3.12 environment from the repository root.
+
 ```bash
 uv venv --python 3.12
 uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
-The notebook is found under `notebooks/main.ipynb`. We setup the notebook such that you can just run all the cells, and it will download the datasets needed.
-
-The figures/images are found under `images/` and includes one map (the walking time to BART station map) along with 5 charts. The descriptions can be found in the notebook under each figure.
-
-The result csvs can be found under `results/` but are more readable in the notebook itself.
+Run [the notebook](notebooks/main.ipynb) from top to bottom in that environment. It downloads missing source data, runs the vehicle-availability regression, and generates the figures and cutoff summary linked from [the project page](index.html).

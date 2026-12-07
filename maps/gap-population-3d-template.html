@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BART access gap in 3D</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 15px/1.4 system-ui, sans-serif;
+    color: #222d35;
+    background: #fff;
+  }
+  body { margin: 0; }
+  main { max-width: 1120px; margin: auto; padding: .9rem 1rem; }
+  h1 { margin: 0; font-size: clamp(1.3rem, 3vw, 1.8rem); }
+  .summary { margin: .25rem 0 .8rem; color: #465964; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-bottom: .65rem; }
+  label { display: inline-flex; align-items: center; gap: .45rem; }
+  select, button { font: inherit; padding: .35rem .65rem; border: 1px solid #a1adb6; border-radius: .35rem; background: #fff; color: inherit; }
+  input { width: 6rem; accent-color: #a74719; }
+  canvas { display: block; width: 100%; height: clamp(330px, 62vh, 620px); background: #f4f6f7;
+           border-radius: .5rem; cursor: grab; touch-action: none; }
+  canvas:active { cursor: grabbing; }
+  :focus-visible { outline: 2px solid #267170; outline-offset: 2px; }
+  .legend, .details { margin: .55rem 0 0; color: #465964; font-size: .88rem; }
+  .details { min-height: 2.8em; color: #222d35; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+  <h1>BART access gap in 3D</h1>
+  <p id="summary" class="summary" aria-live="polite"></p>
+  <div class="controls">
+    <label for="cutoff">Walking cutoff <select id="cutoff"></select></label>
+    <label for="opacity">Opacity <input type="range" id="opacity" min="20" max="95" value="55"></label>
+    <button id="reset" type="button">Reset view</button>
+  </div>
+  <canvas id="map" tabindex="0" aria-label="3D map of BART access gaps by census block group"
+          aria-describedby="legend"></canvas>
+  <p id="legend" class="legend">Height = estimated residents. Labeled dots = BART stations.
+    Drag or use arrow keys to rotate. Scroll or use +/− to zoom. Click or tap a block group for details.</p>
+  <p id="details" class="details" aria-live="polite"></p>
+</main>
+<script type="application/json" id="map-data">__MAP_DATA__</script>
+<script>
+(() => {
+  const data = JSON.parse(document.getElementById('map-data').textContent);
+  const canvas = document.getElementById('map');
+  const ctx = canvas.getContext('2d');
+  const cutoff = document.getElementById('cutoff');
+  const opacity = document.getElementById('opacity');
+  const summary = document.getElementById('summary');
+  const details = document.getElementById('details');
+  const count = new Intl.NumberFormat('en-US');
+  const heightPerResident = 0.0008;
+  const initialCamera = {yaw: -0.32, pitch: 0.69, zoom: 1};
+  const camera = {...initialCamera};
+  let cutoffBlocks = [];
+  let selected = null;
+  let hitFaces = [];
+  let pointer = null;
+  let renderFrame;
+  let projection;
+
+  for (const value of data.cutoffs) cutoff.add(new Option(value + ' min', value));
+  cutoff.value = '15';
+
+  function selectCutoff() {
+    cutoffBlocks = data.blocks.filter(block => block.gaps.includes(Number(cutoff.value)));
+    const residents = cutoffBlocks.reduce((sum, block) => sum + block.population, 0);
+    summary.textContent = count.format(residents) + ' estimated residents · ' + cutoffBlocks.length + ' gap block groups';
+    showDetails(null);
+    requestRender();
+  }
+
+  function showDetails(block) {
+    selected = block;
+    details.textContent = block
+      ? block.city + ' · Block group ' + block.id + ' · ' + count.format(block.population)
+        + ' residents · ' + block.straight.toFixed(1) + ' min straight line · '
+        + block.walk.toFixed(1) + ' min on foot'
+      : 'Select a gap block group to see its population and walking times.';
+    requestRender();
+  }
+
+  function requestRender() {
+    if (renderFrame === undefined) renderFrame = requestAnimationFrame(render);
+  }
+
+  function makeProjection(width, height) {
+    const scale = camera.zoom * Math.min(width / (data.span[0] + data.span[1] * 0.43),
+                                        height / (data.span[1] * 0.87 + 3));
+    const yawCos = Math.cos(camera.yaw);
+    const yawSin = Math.sin(camera.yaw);
+    const pitchCos = Math.cos(camera.pitch);
+    const pitchSin = Math.sin(camera.pitch);
+    return ([x, y], z = 0) => {
+      const horizontal = x * yawCos - y * yawSin;
+      const forward = x * yawSin + y * yawCos;
+      return {
+        x: width / 2 + horizontal * scale,
+        y: height * 0.58 + (forward * pitchSin - z * pitchCos) * scale,
+        depth: forward * pitchCos + z * pitchSin,
+      };
+    };
+  }
+
+  function trace(rings) {
+    const path = new Path2D();
+    for (const ring of rings) {
+      path.moveTo(ring[0].x, ring[0].y);
+      for (const point of ring.slice(1)) path.lineTo(point.x, point.y);
+      path.closePath();
+    }
+    return path;
+  }
+
+  function addFace(faces, rings, block, kind, tone = 0) {
+    const points = rings[0];
+    const depth = points.reduce((sum, point) => sum + point.depth, 0) / points.length;
+    faces.push({depth, path: trace(rings), block, kind, tone});
+  }
+
+  function extrude(block, faces) {
+    const height = block.population * heightPerResident;
+    for (const polygon of block.polygons) {
+      const base = polygon.map(ring => ring.map(point => projection(point)));
+      const roof = polygon.map(ring => ring.map(point => projection(point, height)));
+      addFace(faces, roof, block, 'roof');
+      for (const [index, ring] of base.entries()) {
+        for (let i = 0; i < ring.length; i++) {
+          const j = (i + 1) % ring.length;
+          const top = roof[index];
+          const side = [ring[i], ring[j], top[j], top[i]];
+          const dx = ring[j].x - ring[i].x;
+          const dy = ring[j].y - ring[i].y;
+          const shade = Math.abs(dx) / (Math.hypot(dx, dy) || 1);
+          addFace(faces, [side], block, 'wall', shade);
+        }
+      }
+    }
+  }
+
+  function drawStations(width, height) {
+    const markers = data.stations.map(({name, point}) => ({name, ...projection(point)}));
+    const occupied = markers.map(({x, y}) => ({left: x - 4, right: x + 4, top: y - 4, bottom: y + 4}));
+    for (const {x, y} of markers) {
+      ctx.beginPath();
+      ctx.arc(x, y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = '#202b33';
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 0.7;
+      ctx.stroke();
+    }
+
+    ctx.font = '600 11.5px system-ui, sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#202b33';
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 3;
+    for (const {name, x, y} of markers) {
+      if (x < 0 || x > width || y < 0 || y > height) continue;
+      const labelWidth = ctx.measureText(name).width;
+      const positions = [[x + 7, y], [x - labelWidth - 7, y], [x + 6, y - 11], [x + 6, y + 11],
+                         [x - labelWidth - 6, y - 11], [x - labelWidth - 6, y + 11],
+                         [x - labelWidth / 2, y - 13], [x - labelWidth / 2, y + 13]];
+      for (const dy of [-23, 23, -38, 38, -53, 53, -68, 68]) {
+        positions.push([x + 7, y + dy], [x - labelWidth - 7, y + dy], [x - labelWidth / 2, y + dy]);
+      }
+      for (const [left, middle] of positions) {
+        const label = {left: left - 2, right: left + labelWidth + 2, top: middle - 7, bottom: middle + 7};
+        if (label.left < 0 || label.right > width || label.top < 0 || label.bottom > height) continue;
+        if (occupied.some(box => label.left < box.right && label.right > box.left
+                              && label.top < box.bottom && label.bottom > box.top)) continue;
+        if (Math.abs(middle - y) > 13) {
+          ctx.save();
+          ctx.strokeStyle = '#546570';
+          ctx.lineWidth = 0.65;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(Math.max(left, Math.min(x, left + labelWidth)), middle);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.strokeText(name, left, middle);
+        ctx.fillText(name, left, middle);
+        occupied.push(label);
+        break;
+      }
+    }
+  }
+
+  function render() {
+    renderFrame = undefined;
+    const {width, height} = canvas.getBoundingClientRect();
+    if (!width || !height) return;
+    const pixelRatio = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    projection = makeProjection(width, height);
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 0.55;
+    ctx.strokeStyle = '#a1aeb8';
+    ctx.fillStyle = '#e8edf0';
+    for (const polygon of data.ground) {
+      const path = trace(polygon.map(ring => ring.map(point => projection(point))));
+      ctx.fill(path, 'evenodd');
+      ctx.stroke(path);
+    }
+
+    const faces = [];
+    for (const block of cutoffBlocks) extrude(block, faces);
+    faces.sort((a, b) => a.depth - b.depth);
+    const translucence = Number(opacity.value) / 100;
+    for (const face of faces) {
+      const isSelected = selected === face.block;
+      const color = face.kind === 'roof' ? '210,104,49' : '171,' + Math.round(51 + 37 * face.tone) + ',27';
+      const alpha = face.kind === 'roof' ? translucence : translucence * 0.7;
+      ctx.fillStyle = 'rgba(' + color + ',' + (isSelected ? Math.max(alpha, 0.78) : alpha) + ')';
+      ctx.fill(face.path, 'evenodd');
+      if (face.kind === 'roof') {
+        ctx.strokeStyle = isSelected ? '#73300f' : 'rgba(143,66,32,0.6)';
+        ctx.lineWidth = isSelected ? 1.4 : 0.65;
+        ctx.stroke(face.path);
+      }
+    }
+    hitFaces = faces;
+
+    drawStations(width, height);
+  }
+
+  function pick(event) {
+    const rect = canvas.getBoundingClientRect();
+    const scale = window.devicePixelRatio || 1;
+    const x = (event.clientX - rect.left) * scale;
+    const y = (event.clientY - rect.top) * scale;
+    for (let i = hitFaces.length - 1; i >= 0; i--) {
+      const face = hitFaces[i];
+      if (ctx.isPointInPath(face.path, x, y, 'evenodd')) return face.block;
+    }
+    return null;
+  }
+
+  function changeView(yaw = 0, pitch = 0, zoom = 1) {
+    camera.yaw += yaw;
+    camera.pitch = Math.max(0.22, Math.min(1.55, camera.pitch + pitch));
+    camera.zoom = Math.max(0.6, Math.min(4, camera.zoom * zoom));
+    requestRender();
+  }
+
+  canvas.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    pointer = {id: event.pointerId, x: event.clientX, y: event.clientY, moved: false};
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove', event => {
+    if (!pointer || pointer.id !== event.pointerId) return;
+    const dx = event.clientX - pointer.x;
+    const dy = event.clientY - pointer.y;
+    if (!pointer.moved && Math.hypot(dx, dy) < 3) return;
+    changeView(-dx * 0.009, dy * 0.008);
+    pointer = {...pointer, x: event.clientX, y: event.clientY, moved: true};
+  });
+  canvas.addEventListener('pointerup', event => {
+    if (!pointer || pointer.id !== event.pointerId) return;
+    if (!pointer.moved) showDetails(pick(event));
+    pointer = null;
+  });
+  canvas.addEventListener('pointercancel', () => { pointer = null; });
+  canvas.addEventListener('wheel', event => {
+    event.preventDefault();
+    changeView(0, 0, Math.exp(-event.deltaY * (event.deltaMode === 1 ? 0.024 : 0.0015)));
+  }, {passive: false});
+  canvas.addEventListener('keydown', event => {
+    const actions = {
+      ArrowLeft: [-0.12], ArrowRight: [0.12], ArrowUp: [0, 0.10], ArrowDown: [0, -0.10],
+      '+': [0, 0, 1.12], '=': [0, 0, 1.12], '-': [0, 0, 1 / 1.12],
+    };
+    if (Object.hasOwn(actions, event.key)) {
+      event.preventDefault();
+      changeView(...actions[event.key]);
+    }
+  });
+  cutoff.addEventListener('change', selectCutoff);
+  opacity.addEventListener('input', requestRender);
+  document.getElementById('reset').addEventListener('click', () => {
+    Object.assign(camera, initialCamera);
+    showDetails(null);
+  });
+  new ResizeObserver(requestRender).observe(canvas);
+  selectCutoff();
+})();
+</script>
+</body>
+</html>

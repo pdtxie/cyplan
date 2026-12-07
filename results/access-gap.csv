@@ -1,0 +1,6 @@
+cutoff_minutes,straight_near_block_groups,gap_block_groups,no_vehicle_households,with_vehicle_households,routed_near_no_vehicle_households,routed_near_with_vehicle_households,gap_pct_no_vehicle,gap_pct_with_vehicle,households,residents,no_route_block_groups
+10,98,45,6344,18829,15481,36948,41.0,51.0,25173,58426,0
+15,163,56,5905,25381,22659,65697,26.1,38.6,31286,77234,0
+20,230,66,5500,27749,28382,92476,19.4,30.0,33249,83934,0
+30,310,49,3199,19511,33055,124553,9.7,15.7,22710,62293,0
+45,400,41,1837,18045,37035,162477,5.0,11.1,19882,51110,0
