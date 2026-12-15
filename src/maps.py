@@ -1,5 +1,15 @@
 import plotly.graph_objects as go
 
+# Plotly kernels from before the MapLibre trace types use the Mapbox equivalents.
+if hasattr(go, "Scattermap"):
+    station_trace = go.Scattermap
+    block_group_trace = go.Choroplethmap
+    map_layout_key = "map"
+else:
+    station_trace = go.Scattermapbox
+    block_group_trace = go.Choroplethmapbox
+    map_layout_key = "mapbox"
+
 SOURCES = ("Data: BART station entrances (bart.gov); ACS 2020-2024 5-year B25044/B01003; "
            "TIGER 2024 block groups; OpenStreetMap via BBBike.")
 
@@ -22,7 +32,7 @@ def prepare(study):
 
 
 def polygons(data, geojson, **style):
-    return go.Choroplethmap(
+    return block_group_trace(
         geojson=geojson,
         locations=data["GEOID"],
         customdata=data[HOVER_COLUMNS],
@@ -35,7 +45,7 @@ def polygons(data, geojson, **style):
 
 def stations_layer(entrances):
     points = entrances.to_crs("EPSG:4326")
-    return go.Scattermap(
+    return station_trace(
         lat=points.geometry.y,
         lon=points.geometry.x,
         mode="markers",
@@ -48,12 +58,13 @@ def stations_layer(entrances):
 
 def finish(fig, data, title, caption, path, top=60):
     west, south, east, north = data.total_bounds
+    map_layout = {"style": "carto-positron", "zoom": 11.2,
+                  "center": {"lat": (south + north) / 2, "lon": (west + east) / 2}}
     fig.update_layout(
         title={"text": title, "x": 0.01},
-        map={"style": "carto-positron", "zoom": 11.2,
-             "center": {"lat": (south + north) / 2, "lon": (west + east) / 2}},
         margin={"l": 10, "r": 10, "t": top, "b": 90},
         height=750,
+        **{map_layout_key: map_layout},
     )
     fig.add_annotation(text=f"{caption}<br>{SOURCES}", xref="paper", yref="paper",
                        x=0, y=0, yshift=-10, xanchor="left", yanchor="top",

@@ -45,11 +45,11 @@
       <dl class="sources">
         <div>
           <dt><a href="https://www.bart.gov/schedules/developers/geo">BART station entrances</a></dt>
-          <dd>40 entrance locations for 11 stations in Oakland and Berkeley.</dd>
+          <dd>All BART entrance locations for the entire system.</dd>
         </div>
         <div>
-          <dt><a href="https://data.census.gov/">2020–2024 American Community Survey</a></dt>
-          <dd>Population and household vehicle availability by census block group.</dd>
+          <dt><a href="https://data.census.gov/">2020-2024 American Community Survey</a></dt>
+          <dd>B01003 (Total Population) and B25044 (Household vehicle availability) by census block group.</dd>
         </div>
         <div>
           <dt><a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2024.html">2024 TIGER/Line</a></dt>
@@ -57,36 +57,123 @@
         </div>
         <div>
           <dt><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></dt>
-          <dd>Streets, paths, and mapped pedestrian crossings.</dd>
+          <dd>BBBike's Berkeley OpenStreetMap extract, with streets, paths, and mapped pedestrian crossings.</dd>
         </div>
       </dl>
       <p class="source-note"><a href="https://github.com/pdtxie/cyplan">Notebook, code, and instructions</a></p>
+
+
+      <div class="subsection" id="data-cleaning">
+        <div class="subsection-heading">
+          <h3>Data cleaning</h3>
+        </div>
+
+        <div class="method-detail">
+          <div class="method-steps">
+            <div>
+              <h3>BART entrances</h3>
+              <p>The dataset had 132 entrance records, which we filtered down to 40 entrances at 11 stations in the Berkeley and Oakland area for our study. This excluded 92 entrances at stations we were not studying.</p>
+            </div>
+
+            <div>
+              <h3>ACS tables</h3>
+              <p>We used an inner join on the population rows and vehicle rows by GEO_ID, and we kept the 1134 Alameda County block groups, to filter down to our study area. While cleaning, we removed the ACS prefix so the ID would match the TIGER boundaries.</p>
+            </div>
+
+            <div>
+              <h3>Geography</h3>
+              <p>We kept Oakland and Berkeley (1134 in Alameda County) and projected the spatial data to NAD83/UTM zone 10N to work in metres. We chose one representative point in each polygon (centre) to route from. We understand this doesn't account for all the invididual houses/areas within each block, but was the best we could do here. Perhaps sampling different points could be better. Point in polygon kept 453 groups, which we joined to ACS by GEO_ID. 2 Oaklad groups were removed as they didn't have any residents/households, so this left us with 451 groups (352 in Oakland, 99 in Berkeley).</p>
+            </div>
+
+            <div>
+              <h3>OSM</h3>
+              <p>We filtered the OSM to walking links, by removing highways, freeways/construction, private roads, roads with prohibited foot access. We also filtered down the area to our study area, and left us with 59369 walkways we could route on. The original extract had 576691 ways.</p>
+            </div>
+
+          </div>
+          <figure class="study-geography">
+            <img src="images/study-geography.png" width="873" height="857" alt="Black-and-white map of the 451 Oakland and Berkeley census block groups retained after joining and filtering." loading="lazy" decoding="async">
+            <figcaption>Fig 1. Cleaned data and geographies. Visualised map of the study area of Berkeley and Oakland</figcaption>
+          </figure>
+        </div>
+
+        <p style="margin-top: 48px;">Of course, with all of these data cleaning steps and joining, we have been working with block-group level data, which describes entire areas and not individual households. Thus, walking times and vehicle counts are estimates and not precise calculations for each individual/household.</p>
+      </div>
+
+
+      <div class="subsection" id="data-cleaning">
+        <div class="subsection-heading">
+          <h3>Dark data</h3>
+        </div>
+
+        <p style="margin-bottom: -24px;">We've identified a few types of dark data in this study, which we have noted below.</p>
+
+        <div class="method-detail">
+          <div class="method-steps">
+            <div>
+              <h3>DD-Type 1 and DD-Type 2: Missing observations</h3>
+              <p>There were many observations we couldn't fully produce, many crossings were missing and the penalties we applied were only for those roadways tagged.</p>
+            </div>
+
+            <div>
+              <h3>DD-Type 3: Selected cases</h3>
+              <p>Since we only used the 11 stations in Oakland and Berkeley for BART stations, we are not including other ways of getting to/from the stations (e.g. via bus, biking, scooter, etc). </p>
+            </div>
+
+            <div>
+              <h3>DD-Type 9: Block summaries</h3>
+              <p>We are choosing one point per block group, and all the data is for the entire block. Houses on opposites sides of the blocks will have different walking times, and residents and vehicle availability is not representatitive of individuals within the groups.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
     </section>
 
     <section class="section" id="methods" aria-labelledby="method-title">
       <header class="section-header">
         <h2 id="method-title">Methods</h2>
-        <p>We hold the starting points, entrances, and walking speed fixed. The comparison isolates what changes when the walk has to follow the mapped network.</p>
+          <p>Now, with the cleaned data, we want to compute the true walking times alongside straight line distances. Straight
+  line distances were simple enough to calculate, we used a walking speed of 75m/min (4.5km/hr) to calculate the
+  radiuses.</p>
+
+          <p>A note on walking time: we used the studies outlined on the Wikipedia page to pick 4.5km/hr as a comfortable walking speed for urban study purposes. The study found that humans tend to walk near the speed that minimises gross cost of transport/energy, which is around 4.4km/hr. The Transport for London Urban Design manual recommended 4.8km/hr in their methodology, so we chose 4.5km/hr as a nice middle group.</p>
+
+          <p class="source-note"><a href="https://en.wikipedia.org/wiki/Preferred_walking_speed">Preferred walking speed Wikipedia</a></p>
       </header>
       <figure class="wide-figure">
         <div class="figure-scroll" tabindex="0" role="region" aria-label="Three-panel map comparison">
           <img src="images/walking-times.png" width="2790" height="1170" alt="Three maps show straight-line catchments, modeled walking times, and an overlay of both for the same BART stations." loading="lazy" decoding="async">
         </div>
-        <figcaption>The 15-, 30-, and 45-minute straight-line boundaries are shown alongside walking times calculated from the street network. <a href="images/walking-times.png">View the full-size map</a>.</figcaption>
+        <figcaption class="centered-caption">Fig 2. 15, 30 and 45 minute straight-line boundaries shown alongside the true walking times computed from the street network.</figcaption>
       </figure>
+
       <div class="method-detail">
         <div class="method-steps">
           <div>
-            <h3>Start</h3>
-            <p>Use one point inside each of 451 census block groups. Join the 2020–2024 ACS population and vehicle estimates to the 2024 TIGER/Line boundaries by census ID.</p>
+            <h3>Starting points and straight line distances</h3>
+            <p>We used one representative point inside each of the 451 TIGER/Line block groups. We used the same point to assign the group to Oakland or Berkeley and to start the walk. From that point, we measured the straight line distance in metres to each of the 40 BART entrances and kept the shortest distance. We divided by 75 m/min (4.5 km/hr) to get the straight line time. For Fig 2, we drew buffers of 1,125 m, 2,250 m and 3,375 m around each entrance and merged the overlaps at each cutoff.</p>
           </div>
           <div>
-            <h3>Route</h3>
-            <p>Measure the direct distance to the closest of 40 entrances. Run reverse Dijkstra on the OpenStreetMap walking network to find the shortest route to an entrance at any of the 11 study stations.</p>
+            <h3>Walking graph</h3>
+            <p>We used OSMnx to build the graph from the filtered BBBike OpenStreetMap extract. The cost of each link was its length in metres. We allowed walking in both directions so one-way rules for cars would not affect the route. We kept the largest connected part of the graph, which removed 6,965 nodes and 13,276 directed links in detached fragments. We merged segments between intersections while keeping their shape and length, which left us with 69,387 nodes and 198,792 directed links.</p>
           </div>
           <div>
-            <h3>Compare</h3>
-            <p>Convert both distances at 4.5 km/h. A block group falls in the 15-minute gap when it is within the straight-line cutoff and outside the walking-network cutoff.</p>
+            <h3>Walking distances with reverse Dijkstra</h3>
+            <p>We snapped each block group point and BART entrance to the nearest node on the walking graph. We added one extra node for all the entrances and connected each entrance's nearest node to it. The length of each connection was the distance from the entrance to the graph.</p>
+            <p>We reversed the direction of the links and ran Dijkstra once from the extra node. This works like a multi-source Dijkstra search starting at all 40 entrances, with the entrance snap distances already included. Reversing the links lets us find the shortest route to any entrance for all 451 block groups in one run. We then added the distance from each block group point to its nearest node and divided by the same walking speed.</p>
+            <p>A group was in the 15 minute gap if its straight line time was 15 minutes or less and its walking time was greater than 15 minutes. We repeated this at 10, 20, 30 and 45 minutes to see how much the gap changes with the cutoff.</p>
+          </div>
+          <div>
+            <h3>Crossings and major roads</h3>
+            <p>We found 5,590 lines tagged <code>footway=crossing</code> in the filtered OpenStreetMap data. We used the OSM way ID to look up links for each crossing, then chose the link closest to its midpoint, within 5 m. This let us charge for a crossing once when a route uses it, even if it was split into several links. We matched 5,574 crossings. The other 16 had no matching way ID in the graph.</p>
+            <p>For each matched crossing, we added 30 seconds to the route. We increased the walking time by 25% on roads tagged primary or secondary, to simulate an effective increased perceived distance in the route.</p>
+          </div>
+          <div>
+            <h3>Vehicle availability and population density</h3>
+            <p>We used ACS B25044 to calculate the share of households without a vehicle and fit a line against walking time. The main fit and indicator maps used the same 359 block groups within a 45 minute walk. We weighted the fit by household count so larger groups contributed in proportion to the households they represent, then checked the fit with all 451 groups. For the station plots, we ran the search separately for each station's entrances and assigned each group to the station with the shortest walk.</p>
+            <p>For the density map, we joined the TIGER/Line land area field (ALAND) by GEOID and divided the ACS B01003 population by the group's land area in square kilometres. We used land area so water did not count towards density. The 18 groups above the 95th percentile share the darkest colour so the rest of the map is easier to read.</p>
           </div>
         </div>
         <figure class="entrances">
