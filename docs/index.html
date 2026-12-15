@@ -7,6 +7,7 @@
   <meta name="author" content="Tim Xie, Cyrus McSwain, Berge Sievers, and Michael Xie">
   <title>CYPLAN 101 Group 7 Final Project</title>
   <link rel="stylesheet" href="site.css">
+  <script src="map-controls.js" defer></script>
 </head>
 <body>
   <header class="hero">
@@ -190,8 +191,8 @@
       <div class="split gap-feature">
         <div class="finding">
           <p class="stat"><strong>56</strong><span> of 163</span></p>
-          <p class="stat-label">block groups inside the 15-minute radius fall outside a 15-minute walk.</p>
-          <p class="explanation">For those groups, following the street network added a median <strong>4.8 minutes</strong>.</p>
+          <p class="stat-label">block groups within the 15 minute straight line radius were more than a 15 minute walk from BART.</p>
+          <p class="explanation">For those groups, walking along the street network added a median of <strong>4.8 minutes</strong>.</p>
           <!-- Add a local example of a detour here. -->
         </div>
         <figure>
@@ -202,8 +203,8 @@
 
       <div class="subsection" id="population">
         <div class="subsection-heading">
-          <h3>Who lives in the gap?</h3>
-          <p>At 15 minutes, the straight-line catchment covers an estimated 202,129 residents and the street-network catchment covers 124,895. The access gap contains <strong>77,234 residents</strong> in whole block groups.</p>
+          <h3>Population in the gap</h3>
+          <p>We counted 202,129 residents within the 15 minute straight line radius and 124,895 within a 15 minute walk. The difference is <strong>77,234 residents</strong>, counting the whole population of each block group in the gap.</p>
         </div>
         <div class="figures two">
           <figure>
@@ -212,7 +213,7 @@
           </figure>
           <figure>
             <img src="images/gap-residents.png" width="937" height="409" alt="Estimated residents in gap block groups at 10, 15, 20, 30, and 45 minutes." loading="lazy" decoding="async">
-            <figcaption>The bars count residents in the block groups that change classification at each cutoff.</figcaption>
+            <figcaption>Number of residents in the gap at each cutoff.</figcaption>
           </figure>
         </div>
       </div>
@@ -220,23 +221,30 @@
       <div class="subsection" id="vehicles">
         <div class="subsection-heading">
           <h3>Vehicle availability and walking time</h3>
-          <p>Among block groups within a modeled 45-minute walk, those 10 minutes closer to BART had a <strong>6.5 percentage-point higher</strong> share of households without a vehicle in the household-weighted fit.</p>
+          <p>We looked at block groups within a 45 minute walk. In our household-weighted fit, a 10 minute shorter walk to BART was associated with a <strong>6.5 percentage point increase</strong> in the share of households without a vehicle.</p>
         </div>
         <div class="split evidence">
-          <figure>
-            <img src="images/vehicle-availability.png" width="1440" height="900" alt="Scatterplot with a declining fitted line relating modeled walking time to the share of households without a vehicle." loading="lazy" decoding="async">
-            <figcaption>One dot per block group. Dark blue dots mark 15-minute gap groups. The fit describes an association between neighborhood estimates.</figcaption>
-          </figure>
           <div class="finding">
             <p class="stat"><strong>5,905</strong></p>
             <p class="stat-label">households without a vehicle live in the 15-minute gap.</p>
-            <p class="explanation">Among households inside the straight-line cutoff, 26.1% of those without a vehicle and 38.6% of those with a vehicle fell in the gap.</p>
+            <p class="explanation">Within the 15 minute straight line radius, 26.1% of households without a vehicle and 38.6% of households with a vehicle were in the gap.</p>
           </div>
+          <figure>
+            <img src="images/vehicle-availability.png" width="1440" height="900" alt="Scatterplot with a declining fitted line relating modeled walking time to the share of households without a vehicle." loading="lazy" decoding="async">
+            <figcaption>Each dot is a block group. Dark blue dots are in the 15 minute gap.</figcaption>
+          </figure>
         </div>
+        <details class="explorer">
+          <summary>Plots by station</summary>
+          <figure class="wide-figure">
+            <img src="images/vehicle-per-station.png" width="1830" height="1534" alt="Eleven small scatterplots of vehicle availability and walking time, split by the nearest BART station." loading="lazy" decoding="async">
+            <figcaption>Walking time and vehicle availability, grouped by the nearest station on foot.</figcaption>
+          </figure>
+        </details>
         <div class="figures two secondary-figures">
           <figure>
             <img src="images/gap-no-vehicle-residents.png" width="937" height="409" alt="Bar chart of approximate residents in gap block groups who live in households without a vehicle, including about 16,900 at 15 minutes." loading="lazy" decoding="async">
-            <figcaption>To approximate the number of people in households without a vehicle, we apply each block group’s no-vehicle household share to its population. This assumes similar household sizes.</figcaption>
+            <figcaption>We estimated the number of people in households without a vehicle by multiplying each block group's population by its share of households without a vehicle. This assumes similar household sizes.</figcaption>
           </figure>
           <figure>
             <img src="images/no-vehicle-map.png" width="1440" height="1620" alt="Blue shading shows the share of households without a vehicle by block group. Dots mark BART entrances." loading="lazy" decoding="async">
@@ -247,8 +255,8 @@
 
       <div class="subsection" id="crossings">
         <div class="subsection-heading">
-          <h3>Crossings and major streets</h3>
-          <p>We reran Dijkstra with 30 seconds per mapped crossing, then added a 25% cost increase on primary and secondary roads and their links. Each run could choose a different route or entrance.</p>
+          <h3>Crossing and road penalties</h3>
+          <p>We compared the original routes with two more runs. Adding 30 seconds per mapped crossing increased the gap from 56 to 61 block groups. When we also increased the walking time by 25% on primary and secondary roads and their links, the gap increased to 66 block groups.</p>
         </div>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Routing sensitivity results">
           <table>
@@ -263,7 +271,7 @@
             </tbody>
           </table>
         </div>
-        <p class="table-note">These are sensitivity scenarios with assumed costs. All five block groups added by the major-road penalty are in Oakland.</p>
+        <p class="table-note">We used the same assumed costs in both cities. The five block groups added by the road penalty were all in Oakland.</p>
         <figure class="wide-figure">
           <img src="images/crossing-closeups.png" width="1700" height="935" alt="Street-level maps near 40th Street and Walter Miles Way in Oakland and Allston Way in Berkeley show mapped crossings against walking routes." loading="lazy" decoding="async">
           <figcaption>Mapped crossings and modeled routes near MacArthur and Downtown Berkeley stations.</figcaption>
@@ -271,30 +279,46 @@
       </div>
       <div class="subsection" id="explore">
         <div class="subsection-heading"><h3>Interactive maps</h3></div>
-        <figure class="interactive-map">
-          <iframe title="Interactive walking-time cutoff map" src="maps/walk-slider.html" loading="lazy"></iframe>
-          <figcaption><a href="maps/walk-slider.html">Open the walking-time slider on its own page</a>.</figcaption>
+        <figure class="interactive-map" data-map-controls>
+          <iframe title="Interactive walking-time cutoff map" src="maps/walking-cutoff.html" loading="lazy"></iframe>
+          <figcaption>Block groups within the selected walking time of a BART entrance are shown in dark blue.</figcaption>
+          <div class="map-controls">
+            <label>Walking cutoff <input type="range" name="cutoff" min="5" max="45" step="5" value="15"></label>
+            <output class="map-cutoff">15 min</output>
+            <button type="button" data-play>Play</button>
+            <output class="map-total" aria-live="polite"></output>
+          </div>
         </figure>
-        <figure class="interactive-map">
-          <iframe title="Interactive Oakland and Berkeley indicator map" src="maps/indicator-toggle.html" loading="lazy"></iframe>
-          <figcaption><a href="maps/indicator-toggle.html">Open the indicator map on its own page</a>.</figcaption>
-        </figure>
-        <details class="explorer">
-          <summary>Population in the gap in 3D</summary>
-          <p>Switch cutoffs or select a block group for its population and walking times. <a href="maps/gap-population-3d.html">Open the 3D map on its own page</a>.</p>
+        <div class="indicator-maps">
+          <figure class="interactive-map">
+            <iframe title="Interactive map of walking times" src="maps/indicator-map.html?indicator=walk" loading="lazy"></iframe>
+            <figcaption>Walking time to the nearest BART entrance in 5 minute bands. Darker blue means a shorter walk.</figcaption>
+          </figure>
+          <figure class="interactive-map">
+            <iframe title="Interactive map of households without a vehicle" src="maps/indicator-map.html?indicator=vehicles" loading="lazy"></iframe>
+            <figcaption>Share of households without a vehicle in each block group. Darker blue means a higher share.</figcaption>
+          </figure>
+          <figure class="interactive-map">
+            <iframe title="Interactive population density map" src="maps/indicator-map.html?indicator=density" loading="lazy"></iframe>
+            <figcaption>Residents per square kilometre of land. Darker blue means higher density, capped at the 95th percentile.</figcaption>
+          </figure>
+        </div>
+        <figure class="interactive-map" data-map-controls>
           <iframe title="Interactive 3D map of the BART access gap" src="maps/gap-population-3d.html" loading="lazy"></iframe>
-        </details>
-        <details class="explorer">
-          <summary>Station-by-station fits and population density</summary>
-          <figure class="wide-figure">
-            <img src="images/vehicle-per-station.png" width="1830" height="1534" alt="Eleven small scatterplots of vehicle availability and walking time, split by the nearest BART station." loading="lazy" decoding="async">
-            <figcaption>The same vehicle-availability comparison, shown separately for each nearest station.</figcaption>
-          </figure>
-          <figure class="density-figure">
-            <img src="images/density-map.png" width="1440" height="1620" alt="Population density per square kilometre of land by census block group, with BART station entrances." loading="lazy" decoding="async">
-            <figcaption>Population density in the modeled 45-minute study area. The color scale is capped at the 95th percentile.</figcaption>
-          </figure>
-        </details>
+          <figcaption>The height of each block group shows its population. Black dots are BART stations. Drag to rotate or select a block group to see its population and walking times.</figcaption>
+          <div class="map-controls">
+            <label>Walking cutoff <input type="range" name="cutoff" min="0" max="4" step="1" value="1" data-values="10 15 20 30 45"></label>
+            <output class="map-cutoff">15 min</output>
+            <label>Opacity <input type="range" name="opacity" min="20" max="95" value="55"></label>
+            <button type="button" data-reset>Reset view</button>
+            <output class="map-total" aria-live="polite"></output>
+          </div>
+          <output class="map-selection" aria-live="polite"></output>
+        </figure>
+        <figure class="density-figure">
+          <img src="images/density-map.png" width="1440" height="1620" alt="Population density per square kilometre of land by census block group, with BART station entrances." loading="lazy" decoding="async">
+          <figcaption>Population density within a 45 minute walk. The colour scale stops at the 95th percentile.</figcaption>
+        </figure>
       </div>
     </section>
 
