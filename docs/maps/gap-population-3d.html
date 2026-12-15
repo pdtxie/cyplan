@@ -89,10 +89,10 @@
     return path;
   }
 
-  function addFace(faces, rings, block, kind) {
+  function addFace(faces, rings, block, kind, tone = 0) {
     const points = rings[0];
     const depth = points.reduce((sum, point) => sum + point.depth, 0) / points.length;
-    faces.push({depth, path: trace(rings), block, kind});
+    faces.push({depth, path: trace(rings), block, kind, tone});
   }
 
   function extrude(block, faces) {
@@ -106,7 +106,10 @@
           const j = (i + 1) % ring.length;
           const top = roof[index];
           const side = [ring[i], ring[j], top[j], top[i]];
-          addFace(faces, [side], block, 'wall');
+          const dx = ring[j].x - ring[i].x;
+          const dy = ring[j].y - ring[i].y;
+          const shade = Math.abs(dx) / (Math.hypot(dx, dy) || 1);
+          addFace(faces, [side], block, 'wall', shade);
         }
       }
     }
@@ -150,7 +153,7 @@
     faces.sort((a, b) => a.depth - b.depth);
     for (const face of faces) {
       const isSelected = selected === face.block;
-      const color = face.kind === 'roof' ? '208,225,242' : '13,87,161';
+      const color = face.kind === 'roof' ? '49,130,189' : ['8,48,107', '8,81,156', '33,113,181'][Math.round(face.tone * 2)];
       const alpha = face.kind === 'roof' ? translucence : translucence * 0.7;
       ctx.fillStyle = 'rgba(' + color + ',' + (isSelected ? Math.max(alpha, 0.78) : alpha) + ')';
       ctx.fill(face.path, 'evenodd');

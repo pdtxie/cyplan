@@ -30,7 +30,7 @@
 
       <section class="research-questions" aria-labelledby="research-questions-title">
         <h2 id="research-questions-title">Our main reseach question is therefore,</h2>
-        <h3>Where does a 15 minute radius overstate walking access to BART?</h3>
+        <h3>Where does a 15 minute radius<br>overstate walking access to BART?</h3>
         <h3>and, how many households without a vehicle live in that gap?</h3>
       </section>
 
@@ -174,7 +174,7 @@
           <div>
             <h3>Vehicle availability and population density</h3>
             <p>We used ACS B25044 to calculate the share of households without a vehicle and fit a line against walking time. The main fit and indicator maps used the same 359 block groups within a 45 minute walk. We weighted the fit by household count so larger groups contributed in proportion to the households they represent, then checked the fit with all 451 groups. For the station plots, we ran the search separately for each station's entrances and assigned each group to the station with the shortest walk.</p>
-            <p>For the density map, we joined the TIGER/Line land area field (ALAND) by GEOID and divided the ACS B01003 population by the group's land area in square kilometres. We used land area so water did not count towards density. The 18 groups above the 95th percentile share the darkest colour so the rest of the map is easier to read.</p>
+            <p>For the density map in the notebook, we joined the TIGER/Line land area field (ALAND) by GEOID and divided the ACS B01003 population by the group's land area in square kilometres. We used land area so water did not count towards density. The 18 groups above the 95th percentile share the darkest colour so the rest of the map is easier to read.</p>
           </div>
         </div>
         <figure class="entrances">
@@ -206,7 +206,7 @@
           <h3>Population in the gap</h3>
           <p>We counted 202,129 residents within the 15 minute straight line radius and 124,895 within a 15 minute walk. The difference is <strong>77,234 residents</strong>, counting the whole population of each block group in the gap.</p>
         </div>
-        <div class="figures two">
+        <div class="stacked-figures">
           <figure>
             <img src="images/catchment-population.png" width="937" height="461" alt="Paired bars compare the populations within the straight-line and walking-network catchments at five cutoffs." loading="lazy" decoding="async">
             <figcaption>Population within each catchment, from 10 to 45 minutes.</figcaption>
@@ -241,16 +241,10 @@
             <figcaption>Walking time and vehicle availability, grouped by the nearest station on foot.</figcaption>
           </figure>
         </details>
-        <div class="figures two secondary-figures">
-          <figure>
-            <img src="images/gap-no-vehicle-residents.png" width="937" height="409" alt="Bar chart of approximate residents in gap block groups who live in households without a vehicle, including about 16,900 at 15 minutes." loading="lazy" decoding="async">
-            <figcaption>We estimated the number of people in households without a vehicle by multiplying each block group's population by its share of households without a vehicle. This assumes similar household sizes.</figcaption>
-          </figure>
-          <figure>
-            <img src="images/no-vehicle-map.png" width="1440" height="1620" alt="Blue shading shows the share of households without a vehicle by block group. Dots mark BART entrances." loading="lazy" decoding="async">
-            <figcaption>Households without a vehicle as a share of all households in each block group within a modeled 45-minute walk.</figcaption>
-          </figure>
-        </div>
+        <figure class="secondary-figure">
+          <img src="images/gap-no-vehicle-residents.png" width="937" height="409" alt="Bar chart of approximate residents in gap block groups who live in households without a vehicle, including about 16,900 at 15 minutes." loading="lazy" decoding="async">
+          <figcaption>We estimated the number of people in households without a vehicle by multiplying each block group's population by its share of households without a vehicle. This assumes similar household sizes.</figcaption>
+        </figure>
       </div>
 
       <div class="subsection" id="crossings">
@@ -280,7 +274,8 @@
       <div class="subsection" id="explore">
         <div class="subsection-heading"><h3>Interactive maps</h3></div>
         <figure class="interactive-map" data-map-controls>
-          <iframe title="Interactive walking-time cutoff map" src="maps/walking-cutoff.html" loading="lazy"></iframe>
+          <h4 id="walking-cutoff-title">Walking time cutoffs</h4>
+          <iframe aria-labelledby="walking-cutoff-title" title="Interactive walking-time cutoff map" src="maps/walking-cutoff.html" loading="lazy"></iframe>
           <figcaption>Block groups within the selected walking time of a BART entrance are shown in dark blue.</figcaption>
           <div class="map-controls">
             <label>Walking cutoff <input type="range" name="cutoff" min="5" max="45" step="5" value="15"></label>
@@ -289,22 +284,14 @@
             <output class="map-total" aria-live="polite"></output>
           </div>
         </figure>
-        <div class="indicator-maps">
-          <figure class="interactive-map">
-            <iframe title="Interactive map of walking times" src="maps/indicator-map.html?indicator=walk" loading="lazy"></iframe>
-            <figcaption>Walking time to the nearest BART entrance in 5 minute bands. Darker blue means a shorter walk.</figcaption>
-          </figure>
-          <figure class="interactive-map">
-            <iframe title="Interactive map of households without a vehicle" src="maps/indicator-map.html?indicator=vehicles" loading="lazy"></iframe>
-            <figcaption>Share of households without a vehicle in each block group. Darker blue means a higher share.</figcaption>
-          </figure>
-          <figure class="interactive-map">
-            <iframe title="Interactive population density map" src="maps/indicator-map.html?indicator=density" loading="lazy"></iframe>
-            <figcaption>Residents per square kilometre of land. Darker blue means higher density, capped at the 95th percentile.</figcaption>
-          </figure>
-        </div>
+        <figure class="interactive-map">
+          <h4 id="walking-time-map-title">Walking time to BART</h4>
+          <iframe aria-labelledby="walking-time-map-title" title="Interactive map of walking times" src="maps/indicator-map.html?indicator=walk" loading="lazy"></iframe>
+          <figcaption>Walking time to the nearest BART entrance in 5 minute bands. Darker blue means a shorter walk.</figcaption>
+        </figure>
         <figure class="interactive-map" data-map-controls>
-          <iframe title="Interactive 3D map of the BART access gap" src="maps/gap-population-3d.html" loading="lazy"></iframe>
+          <h4 id="gap-3d-title">Population in the gap in 3D</h4>
+          <iframe aria-labelledby="gap-3d-title" title="Interactive 3D map of the BART access gap" src="maps/gap-population-3d.html" loading="lazy"></iframe>
           <figcaption>The height of each block group shows its population. Black dots are BART stations. Drag to rotate or select a block group to see its population and walking times.</figcaption>
           <div class="map-controls">
             <label>Walking cutoff <input type="range" name="cutoff" min="0" max="4" step="1" value="1" data-values="10 15 20 30 45"></label>
@@ -314,10 +301,6 @@
             <output class="map-total" aria-live="polite"></output>
           </div>
           <output class="map-selection" aria-live="polite"></output>
-        </figure>
-        <figure class="density-figure">
-          <img src="images/density-map.png" width="1440" height="1620" alt="Population density per square kilometre of land by census block group, with BART station entrances." loading="lazy" decoding="async">
-          <figcaption>Population density within a 45 minute walk. The colour scale stops at the 95th percentile.</figcaption>
         </figure>
       </div>
     </section>
@@ -337,7 +320,7 @@
     <section class="section" id="repro" aria-labelledby="ai-title">
       <header class="section-header">
         <h2 id="ai-title">AI disclosure</h2>
-        <p>We used generative AI to help find public sources, revise Python and figures, and edit the site.</p>
+        <p>We used generative AI to help find public sources and revise Python and figures. The coding of the website was AI assisted.<br><br><strong>The website design was fully human designed! (no AI used in the writing or design of the website at all)</strong></p>
       </header>
     </section>
   </main>
