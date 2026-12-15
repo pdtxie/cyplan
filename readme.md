@@ -11,4 +11,4 @@ uv venv --python 3.12
 uv pip install --python .venv/bin/python -r requirements.txt
 ```
 
-Run [the notebook](notebooks/main.ipynb) from top to bottom in that environment. It downloads missing source data, runs the vehicle-availability regression, and generates the figures and cutoff summary linked from [the project page](index.html).
+Run [the notebook](notebooks/main.ipynb) from top to bottom in that environment. It downloads missing source data, runs the vehicle-availability regression, and generates the figures and cutoff summary linked from [the project page](docs/index.html).
