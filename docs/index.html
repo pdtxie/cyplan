@@ -12,11 +12,11 @@
 <body>
   <header class="hero">
     <div class="wrap">
-      <h1>Is it really a <span><u>15 minute</u> walk?</span></h1>
+      <h1>Is it really a <span>15 minute walk?</span></h1>
       <div class="hero-meta">
         <p>CYPLAN 101 Final Project, Track B, Fall 2026</p>
         <div class="hero-credits">
-          <p>[Group 7]   Tim Xie, Cyrus McSwain, Berge Sievers, and Michael Xie</p>
+          <p>Group 7 / Tim Xie, Cyrus McSwain, Berge Sievers, and Michael Xie</p>
         </div>
       </div>
     </div>
@@ -93,8 +93,12 @@
 
           </div>
           <figure class="study-geography">
+            <h4 class="figure-title">Study area after cleaning</h4>
             <img src="images/study-geography.png" width="873" height="857" alt="Black-and-white map of the 451 Oakland and Berkeley census block groups retained after joining and filtering." loading="lazy" decoding="async">
-            <figcaption>Fig 1. Cleaned data and geographies. Visualised map of the study area of Berkeley and Oakland</figcaption>
+            <figcaption>
+              Fig 1. Cleaned data and geographies. Visualised map of the study area of Berkeley and Oakland
+              <span class="figure-source">Datasets used: 2024 TIGER/Line, ACS 2020–2024 B01003 and B25044</span>
+            </figcaption>
           </figure>
         </div>
 
@@ -102,7 +106,7 @@
       </div>
 
 
-      <div class="subsection" id="data-cleaning">
+      <div class="subsection" id="dark-data">
         <div class="subsection-heading">
           <h3>Dark data</h3>
         </div>
@@ -143,12 +147,18 @@
 
           <p class="source-note"><a href="https://en.wikipedia.org/wiki/Preferred_walking_speed">Preferred walking speed Wikipedia</a></p>
       </header>
+
       <figure class="wide-figure">
+        <h4 class="figure-title">Straight line vs. true walking times</h4>
         <div class="figure-scroll" tabindex="0" role="region" aria-label="Three-panel map comparison">
           <img src="images/walking-times.png" width="2790" height="1170" alt="Three maps show straight-line catchments, modeled walking times, and an overlay of both for the same BART stations." loading="lazy" decoding="async">
         </div>
-        <figcaption class="centered-caption">Fig 2. 15, 30 and 45 minute straight-line boundaries shown alongside the true walking times computed from the street network.</figcaption>
+        <figcaption>
+          Fig 2. 15, 30 and 45 minute straight-line boundaries shown alongside the true walking times computed from the street network.
+          <span class="figure-source">Datasets used: BART entrances, OpenStreetMap via BBBike, 2024 TIGER/Line</span>
+        </figcaption>
       </figure>
+      <p class="figure-reading">The overlay shows where a straight line boundary extends past the equivalent walking time band, which is how we computed the access gap in the next section.</p>
 
       <div class="method-detail">
         <div class="method-steps">
@@ -177,10 +187,20 @@
             <p>For the density map in the notebook, we joined the TIGER/Line land area field (ALAND) by GEOID and divided the ACS B01003 population by the group's land area in square kilometres. We used land area so water did not count towards density. The 18 groups above the 95th percentile share the darkest colour so the rest of the map is easier to read.</p>
           </div>
         </div>
-        <figure class="entrances">
-          <img src="images/downtown-berkeley-entrances.png" width="984" height="1178" alt="Five Downtown Berkeley BART entrances on both sides of Shattuck Avenue, between Addison Street and Allston Way." loading="lazy" decoding="async">
-          <figcaption>Entrances on both sides of Shattuck Avenue give the model several ways to reach Downtown Berkeley BART.</figcaption>
-        </figure>
+        <div class="entrances figure-column">
+          <figure>
+            <img src="images/downtown-berkeley-entrances.png" width="984" height="1178" alt="Five Downtown Berkeley BART entrances on both sides of Shattuck Avenue, between Addison Street and Allston Way." loading="lazy" decoding="async">
+            <ul class="figure-key" aria-label="Map legend">
+              <li><span class="key-mark key-dot" style="--key-color: #2171b5" aria-hidden="true"></span>BART entrance</li>
+              <li><span class="key-mark key-line" style="--key-color: #d6d6d6" aria-hidden="true"></span>Streets and paths</li>
+            </ul>
+            <figcaption>
+              Fig 3. Visualisation of the multiple entrances for the Downtown Berkeley station.
+              <span class="figure-source">Datasets used: BART entrances, OpenStreetMap via BBBike</span>
+            </figcaption>
+          </figure>
+          <p class="figure-reading">Entrances on both sides of Shattuck Av. give the model several ways to reach Downtown Berkeley BART. We account for these in the multi-source Dikjstra run.</p>
+        </div>
       </div>
     </section>
 
@@ -197,9 +217,13 @@
         </div>
         <figure>
           <img src="images/access-gap.png" width="1440" height="1440" alt="Map of block groups within 15 minutes on foot, within 15 minutes only by straight line, or outside both cutoffs." loading="lazy" decoding="async">
-          <figcaption>Dark blue marks the 15-minute access gap. Light blue marks block groups within the cutoff on foot.</figcaption>
+          <figcaption>
+            Fig 4. Census block groups within 15 min of a BART entrance by straight line but outside 15 min on the pedestrian street network.
+            <span class="figure-source">Datasets used: BART entrances, OpenStreetMap via BBBike, 2024 TIGER/Line</span>
+          </figcaption>
         </figure>
       </div>
+      <p class="figure-reading">We see many dark blue groups clustered in areas near Coliseum, West Oakland, Lake Merritt, which are also areas that have a larger population.</p>
 
       <div class="subsection" id="population">
         <div class="subsection-heading">
@@ -207,14 +231,30 @@
           <p>We counted 202,129 residents within the 15 minute straight line radius and 124,895 within a 15 minute walk. The difference is <strong>77,234 residents</strong>, counting the whole population of each block group in the gap.</p>
         </div>
         <div class="stacked-figures">
-          <figure>
-            <img src="images/catchment-population.png" width="937" height="461" alt="Paired bars compare the populations within the straight-line and walking-network catchments at five cutoffs." loading="lazy" decoding="async">
-            <figcaption>Population within each catchment, from 10 to 45 minutes.</figcaption>
-          </figure>
-          <figure>
-            <img src="images/gap-residents.png" width="937" height="409" alt="Estimated residents in gap block groups at 10, 15, 20, 30, and 45 minutes." loading="lazy" decoding="async">
-            <figcaption>Number of residents in the gap at each cutoff.</figcaption>
-          </figure>
+          <div>
+            <figure class="centered-visual">
+              <h4 class="figure-title">Population within each catchment</h4>
+              <img src="images/catchment-population.png" width="937" height="461" alt="Paired bars compare the populations within the straight-line and walking-network catchments at five cutoffs." loading="lazy" decoding="async">
+              <figcaption>
+                Fig 5a. Population within straight line, and on foot, for 10, 15, 20, 30 and 45 minutes away.
+                <span class="figure-source">Datasets used: ACS 2020–2024 B01003, 2024 TIGER/Line, BART entrances, OpenStreetMap via BBBike</span>
+              </figcaption>
+            </figure>
+            <p class="figure-reading">We see here that there is a significant gap between the straight line time and true walking time! These are all residents that live within this access gap.</p>
+          </div>
+          <div>
+            <figure class="centered-visual">
+              <img src="images/gap-residents.png" width="937" height="409" alt="Estimated residents in gap block groups at 10, 15, 20, 30, and 45 minutes." loading="lazy" decoding="async">
+              <ul class="figure-key" aria-label="Chart legend">
+                <li><span class="key-mark" style="--key-color: #2171b5" aria-hidden="true"></span>Residents in the gap (people)</li>
+              </ul>
+              <figcaption>
+                Fig 5b. Number of residents within the gap for each walking time away.
+                <span class="figure-source">Datasets used: ACS 2020–2024 B01003, 2024 TIGER/Line, BART entrances, OpenStreetMap via BBBike</span>
+              </figcaption>
+            </figure>
+            <p class="figure-reading">Of the cutoffs we tested, the 20 minute gap had the most residents, at 83,934. The 15 minute gap is second, and is the cutoff time we are investigating for this project as it is commonly perceived as a "reasonable" walking time away.</p>
+          </div>
         </div>
       </div>
 
@@ -231,20 +271,42 @@
           </div>
           <figure>
             <img src="images/vehicle-availability.png" width="1440" height="900" alt="Scatterplot with a declining fitted line relating modeled walking time to the share of households without a vehicle." loading="lazy" decoding="async">
-            <figcaption>Each dot is a block group. Dark blue dots are in the 15 minute gap.</figcaption>
+            <figcaption>
+              Fig 6. Scatterplot of households with no vehicle available (%) and walking time to the nearest BART entrance, with a household-weighted regression line.
+              <span class="figure-source">Datasets used: ACS 2020–2024 B25044, 2024 TIGER/Line, BART entrances, OpenStreetMap via BBBike</span>
+            </figcaption>
           </figure>
         </div>
+        <p class="figure-reading">We see a clear negative correlation here - as walking time increases, households without a vehicle decreases.</p>
         <details class="explorer">
           <summary>Plots by station</summary>
           <figure class="wide-figure">
             <img src="images/vehicle-per-station.png" width="1830" height="1534" alt="Eleven small scatterplots of vehicle availability and walking time, split by the nearest BART station." loading="lazy" decoding="async">
-            <figcaption>Walking time and vehicle availability, grouped by the nearest station on foot.</figcaption>
+            <ul class="figure-key" aria-label="Chart legend">
+              <li><span class="key-mark key-dot" style="--key-color: #d0e1f2" aria-hidden="true"></span>Other block groups</li>
+              <li><span class="key-mark key-dot" style="--key-color: #0d57a1" aria-hidden="true"></span>15 minute gap</li>
+              <li><span class="key-mark key-line" aria-hidden="true"></span>Household-weighted fit</li>
+            </ul>
+            <figcaption>
+              Fig 6b. Walking time and vehicle availability, grouped by the nearest station on foot.
+              <span class="figure-source">Datasets used: ACS 2020–2024 B25044, 2024 TIGER/Line, BART entrances, OpenStreetMap via BBBike</span>
+            </figcaption>
           </figure>
+          <p class="figure-reading">The fitted lines vary across stations. Some stations have few block groups, so their fits are more sensitive to individual points.</p>
         </details>
-        <figure class="secondary-figure">
-          <img src="images/gap-no-vehicle-residents.png" width="937" height="409" alt="Bar chart of approximate residents in gap block groups who live in households without a vehicle, including about 16,900 at 15 minutes." loading="lazy" decoding="async">
-          <figcaption>We estimated the number of people in households without a vehicle by multiplying each block group's population by its share of households without a vehicle. This assumes similar household sizes.</figcaption>
-        </figure>
+        <div class="secondary-figure">
+          <figure class="centered-visual">
+            <img src="images/gap-no-vehicle-residents.png" width="937" height="409" alt="Bar chart of approximate residents in gap block groups who live in households without a vehicle, including about 16,900 at 15 minutes." loading="lazy" decoding="async">
+            <ul class="figure-key" aria-label="Chart legend">
+              <li><span class="key-mark" style="--key-color: #2171b5" aria-hidden="true"></span>Estimated residents (people)</li>
+            </ul>
+            <figcaption>
+              Fig 7. Estimated number of residents without a vehicle, in the gap, for each walking time away. Multiplied vehicle availability with the residents in the gap.
+              <span class="figure-source">Datasets used: ACS 2020–2024 B01003 and B25044, 2024 TIGER/Line, BART entrances, OpenStreetMap via BBBike</span>
+            </figcaption>
+          </figure>
+          <p class="figure-reading">We estimate about 16,900 residents at 15 minutes. We used each block group's share of households without a vehicle as a proxy for its share of residents without a vehicle, which assumes similar household sizes.</p>
+        </div>
       </div>
 
       <div class="subsection" id="crossings">
@@ -265,34 +327,64 @@
             </tbody>
           </table>
         </div>
-        <p class="table-note">We used the same assumed costs in both cities. The five block groups added by the road penalty were all in Oakland.</p>
-        <figure class="wide-figure">
-          <img src="images/crossing-closeups.png" width="1700" height="935" alt="Street-level maps near 40th Street and Walter Miles Way in Oakland and Allston Way in Berkeley show mapped crossings against walking routes." loading="lazy" decoding="async">
-          <figcaption>Mapped crossings and modeled routes near MacArthur and Downtown Berkeley stations.</figcaption>
+        <figure class="wide-figure centered-visual">
+          <h4 class="figure-title" style="margin-top: 48px">Crossings and major roads near BART entrances</h4>
+          <img src="images/crossing-closeups.png" width="1700" height="935" alt="Side-by-side maps of entrances, mapped crossings, primary and secondary roads, and modeled walking routes near MacArthur and Downtown Berkeley BART." loading="lazy" decoding="async">
+          <figcaption>
+            Fig 8. Visualised station entrances with crossings and major roadways next to the entrances.
+            <span class="figure-source">Datasets used: BART entrances, OpenStreetMap via BBBike</span>
+          </figcaption>
         </figure>
+        <p class="figure-reading">The close-ups show where paths cross major roads near an entrance. A crossing delay can make a different route or entrance quicker.</p>
       </div>
       <div class="subsection" id="explore">
         <div class="subsection-heading"><h3>Interactive maps</h3></div>
+        <div class="walking-maps">
+          <figure class="interactive-map" data-map-controls>
+            <h4 class="figure-title" id="walking-cutoff-title">Walking time cutoffs</h4>
+            <iframe aria-labelledby="walking-cutoff-title" title="Interactive walking-time cutoff map" src="maps/walking-cutoff.html" loading="lazy"></iframe>
+            <ul class="figure-key" aria-label="Map legend">
+              <li><span class="key-mark" style="--key-color: #0d57a1" aria-hidden="true"></span>Within the selected cutoff (min)</li>
+              <li><span class="key-mark" style="--key-color: #d0e1f2" aria-hidden="true"></span>Beyond the cutoff, up to 45 min</li>
+              <li><span class="key-mark key-dot" style="--key-color: #000" aria-hidden="true"></span>BART entrance</li>
+            </ul>
+            <div class="map-controls">
+              <label>Walking cutoff <input type="range" name="cutoff" min="5" max="45" step="5" value="15"></label>
+              <output class="map-cutoff">15 min</output>
+              <button type="button" data-play>Play</button>
+              <output class="map-total" aria-live="polite"></output>
+            </div>
+            <figcaption>
+              Fig 9a. Block groups within each walking time cutoff.
+              <span class="figure-source">Datasets used: BART entrances, OpenStreetMap via BBBike, 2024 TIGER/Line, ACS 2020–2024 B01003 and B25044, CARTO basemap</span>
+            </figcaption>
+          </figure>
+          <figure class="interactive-map">
+            <h4 class="figure-title" id="walking-time-map-title">Walking time to BART</h4>
+            <iframe aria-labelledby="walking-time-map-title" title="Interactive map of walking times" src="maps/indicator-map.html?indicator=walk" loading="lazy"></iframe>
+            <div class="walking-time-key" role="img" aria-label="Walking time legend. Nine bands from 0 to 45 minutes. Darker blue represents a shorter walk.">
+              <i style="--key-color: #08306b"></i><i style="--key-color: #08519c"></i><i style="--key-color: #2171b5"></i>
+              <i style="--key-color: #4292c6"></i><i style="--key-color: #6baed6"></i><i style="--key-color: #9ecae1"></i>
+              <i style="--key-color: #c6dbef"></i><i style="--key-color: #deebf7"></i><i style="--key-color: #f7fbff"></i>
+            </div>
+            <div class="walking-time-labels" aria-hidden="true"><span>0</span><span>15</span><span>30</span><span>45 min</span></div>
+            <ul class="figure-key" aria-label="Map symbols">
+              <li><span class="key-mark key-dot" style="--key-color: #000" aria-hidden="true"></span>BART entrance</li>
+            </ul>
+            <figcaption>
+              Fig 9b. Block groups and their walking times.
+              <span class="figure-source">Datasets used: BART entrances, OpenStreetMap via BBBike, 2024 TIGER/Line, ACS 2020–2024 B01003 and B25044, CARTO basemap</span>
+            </figcaption>
+          </figure>
+        </div>
         <figure class="interactive-map" data-map-controls>
-          <h4 id="walking-cutoff-title">Walking time cutoffs</h4>
-          <iframe aria-labelledby="walking-cutoff-title" title="Interactive walking-time cutoff map" src="maps/walking-cutoff.html" loading="lazy"></iframe>
-          <figcaption>Block groups within the selected walking time of a BART entrance are shown in dark blue.</figcaption>
-          <div class="map-controls">
-            <label>Walking cutoff <input type="range" name="cutoff" min="5" max="45" step="5" value="15"></label>
-            <output class="map-cutoff">15 min</output>
-            <button type="button" data-play>Play</button>
-            <output class="map-total" aria-live="polite"></output>
-          </div>
-        </figure>
-        <figure class="interactive-map">
-          <h4 id="walking-time-map-title">Walking time to BART</h4>
-          <iframe aria-labelledby="walking-time-map-title" title="Interactive map of walking times" src="maps/indicator-map.html?indicator=walk" loading="lazy"></iframe>
-          <figcaption>Walking time to the nearest BART entrance in 5 minute bands. Darker blue means a shorter walk.</figcaption>
-        </figure>
-        <figure class="interactive-map" data-map-controls>
-          <h4 id="gap-3d-title">Population in the gap in 3D</h4>
+          <h4 class="figure-title" id="gap-3d-title">Population in the gap in 3D</h4>
           <iframe aria-labelledby="gap-3d-title" title="Interactive 3D map of the BART access gap" src="maps/gap-population-3d.html" loading="lazy"></iframe>
-          <figcaption>The height of each block group shows its population. Black dots are BART stations. Drag to rotate or select a block group to see its population and walking times.</figcaption>
+          <ul class="figure-key" aria-label="Map legend">
+            <li><span class="key-mark" style="--key-color: #3182bd" aria-hidden="true"></span>Gap block group (height in residents)</li>
+            <li><span class="key-mark" style="--key-color: #ededed" aria-hidden="true"></span>Other study block groups</li>
+            <li><span class="key-mark key-dot" style="--key-color: #222" aria-hidden="true"></span>BART station</li>
+          </ul>
           <div class="map-controls">
             <label>Walking cutoff <input type="range" name="cutoff" min="0" max="4" step="1" value="1" data-values="10 15 20 30 45"></label>
             <output class="map-cutoff">15 min</output>
@@ -301,7 +393,12 @@
             <output class="map-total" aria-live="polite"></output>
           </div>
           <output class="map-selection" aria-live="polite"></output>
+          <figcaption>
+            Fig 9c. Population for each block group within the walking time gap. The height represents the population
+            <span class="figure-source">Datasets used: ACS 2020–2024 B01003, 2024 TIGER/Line, BART entrances, OpenStreetMap via BBBike</span>
+          </figcaption>
         </figure>
+        <p class="figure-reading">Tall blocks show where more residents are affected, even when the block group covers a small area. Hover or tap to see the census block-group ID and population.</p>
       </div>
     </section>
 
