@@ -7,7 +7,7 @@
   <meta name="author" content="Tim Xie, Cyrus McSwain, Berge Sievers, and Michael Xie">
   <title>CYPLAN 101 Group 7 Final Project</title>
   <link rel="stylesheet" href="site.css">
-  <script src="map-controls.js" defer></script>
+  <script src="maps/map-controls.js" defer></script>
 </head>
 <body>
   <header class="hero">
@@ -39,6 +39,7 @@
       <p>Our primary study area is Berkeley and Oakland, from 2020-2024 via the ACS dataset and the current OpenStreetMap pedestrian data. Our results depend on using block groups as the unit; depending on the size of the block group, different households within the group may have different walking times. Also, vehicle availability is a block-group average, so any conclusions we make are a generalization of the entire block group.</p>
 
       <p>The BART stations we are studying are the following: North Berkeley, Downtown Berkeley, Ashby, MacArthur, Rockridge, 19th St, 12th St, Lake Merritt, West Oakland, Fruitvale, Coliseum.</p>
+      <p>We wrote this for BART and city transportation planners deciding where to investigate pedestrian connections near stations. At 15 minutes, 56 of the 163 block groups inside the straight line radius are beyond the modeled walking cutoff. Block groups let us join neighborhood ACS estimates to the walking analysis. Using tracts, addresses, or different city boundaries could change which areas appear in the gap (the modifiable areal unit problem).</p>
     </div>
 
     <section class="section" id="data-sources" aria-labelledby="data-title">
@@ -79,16 +80,17 @@
             <div>
               <h3>ACS tables</h3>
               <p>We used an inner join on the population rows and vehicle rows by GEO_ID, and we kept the 1134 Alameda County block groups, to filter down to our study area. While cleaning, we removed the ACS prefix so the ID would match the TIGER boundaries.</p>
+              <p>The two ACS tables matched on all Alameda block groups. The full-table join dropped 73,111 population records from a different type of geography. We combined owners and renters without a vehicle to count all households without a vehicle.</p>
             </div>
 
             <div>
               <h3>Geography</h3>
-              <p>We kept Oakland and Berkeley (1134 in Alameda County) and projected the spatial data to NAD83/UTM zone 10N to work in metres. We chose one representative point in each polygon (centre) to route from. We understand this doesn't account for all the invididual houses/areas within each block, but was the best we could do here. Perhaps sampling different points could be better. Point in polygon kept 453 groups, which we joined to ACS by GEO_ID. 2 Oakland groups were removed as they didn't have any residents/households, so this left us with 451 groups (352 in Oakland, 99 in Berkeley).</p>
+              <p>We used one interior point per block-group polygon to assign a city and start the walk. The spatial join kept 453 groups, all of which matched the ACS by GEOID. We excluded two Oakland groups with zero households because their household vehicle shares would be undefined. Fig 1 shows the 451 groups left, with 352 in Oakland and 99 in Berkeley.</p>
             </div>
 
             <div>
               <h3>OSM</h3>
-              <p>We filtered the OSM to walking links, by removing highways, freeways/construction, private roads, roads with prohibited foot access. We also filtered down the area to our study area, and left us with 59369 walkways we could route on. The original extract had 576691 ways.</p>
+              <p>From 576,691 OpenStreetMap ways, the saved network extract kept 59,369. We excluded freeways, construction, private ways, and links where foot travel was prohibited to restrict the network to public walking routes. We used separately mapped sidewalks where tagged and limited the geographic extent to keep the graph manageable.</p>
             </div>
 
           </div>
@@ -117,12 +119,12 @@
           <div class="method-steps">
             <div>
               <h3>DD-Type 1 and DD-Type 2: Missing observations</h3>
-              <p>There were many observations we couldn't fully produce; many crossings were missing and the penalties we applied were only for those roadways tagged.</p>
+              <p>We lack observed crossing waits (DD-Type 1). The number of unmapped shortcuts and crossings is unknown (DD-Type 2). A missing shortcut can overstate the walk, and a missing crossing can understate the modeled delay.</p>
             </div>
 
             <div>
               <h3>DD-Type 3: Selected cases</h3>
-              <p>Since we only used the 11 stations in Oakland and Berkeley for BART stations, we are not including other ways of getting to/from the stations (e.g. via bus, biking, scooter, etc). </p>
+              <p>Since we only used the 11 stations in Oakland and Berkeley for BART stations, we are not including other ways of getting to/from the stations (e.g. via bus, biking, scooter, etc). An excluded station may be closer for residents near the study boundary.</p>
             </div>
 
             <div>
@@ -141,7 +143,7 @@
         <h2 id="method-title">Methods</h2>
           <p>Now, with the cleaned data, we want to compute the true walking times alongside straight line distances. Straight
   line distances were simple enough to calculate, we used a walking speed of 75m/min (4.5km/hr) to calculate the
-  radiuses.</p>
+  radiuses in Fig 2.</p>
 
           <p>A note on walking time: we used the studies outlined on the Wikipedia page to pick 4.5km/hr as a comfortable walking speed for urban study purposes. The study found that humans tend to walk near the speed that minimises gross cost of transport/energy, which is around 4.4km/hr. The Transport for London Urban Design manual recommended 4.8km/hr in their methodology, so we chose 4.5km/hr as a nice middle ground.</p>
 
@@ -165,6 +167,7 @@
           <div>
             <h3>Starting points and straight line distances</h3>
             <p>We used one representative point inside each of the 451 TIGER/Line block groups. We used the same point to assign the group to Oakland or Berkeley and to start the walk. From that point, we measured the straight line distance in metres to each of the 40 BART entrances and kept the shortest distance. We divided by 75 m/min (4.5 km/hr) to get the straight line time. For Fig 2, we drew buffers of 1,125 m, 2,250 m and 3,375 m around each entrance and merged the overlaps at each cutoff.</p>
+            <p>Our inner spatial join matched 453 of 1,134 block-group points to the two TIGER/Line city polygons. We used NAD83 / UTM zone 10N (EPSG:26910) because Oakland and Berkeley are in that zone and we needed local distances and buffers in metres.</p>
           </div>
           <div>
             <h3>Walking graph</h3>
@@ -172,7 +175,7 @@
           </div>
           <div>
             <h3>Walking distances with reverse Dijkstra</h3>
-            <p>We snapped each block group point and BART entrance to the nearest node on the walking graph. We added one extra node for all the entrances and connected each entrance's nearest node to it. The length of each connection was the distance from the entrance to the graph.</p>
+            <p>We snapped each block group point and BART entrance to the nearest node on the walking graph. We added one extra node for all the entrances and connected each entrance's nearest node to it. The length of each connection was the distance from the entrance to the graph. The Downtown Berkeley entrances in Fig 3 show why using a single station point would miss different ways in.</p>
             <p>We reversed the direction of the links and ran Dijkstra once from the extra node. This works like a multi-source Dijkstra search starting at all 40 entrances, with the entrance snap distances already included. Reversing the links lets us find the shortest route to any entrance for all 451 block groups in one run. We then added the distance from each block group point to its nearest node and divided by the same walking speed.</p>
             <p>A group was in the 15 minute gap if its straight line time was 15 minutes or less and its walking time was greater than 15 minutes. We repeated this at 10, 20, 30 and 45 minutes to see how much the gap changes with the cutoff.</p>
           </div>
@@ -212,7 +215,7 @@
         <div class="finding">
           <p class="stat"><strong>56</strong><span> of 163</span></p>
           <p class="stat-label">block groups within the 15 minute straight line radius were more than a 15 minute walk from BART.</p>
-          <p class="explanation">For those groups, walking along the street network added a median of <strong>4.8 minutes</strong>.</p>
+          <p class="explanation">For the gap groups shown in Fig 4, walking along the street network added a median of <strong>4.8 minutes</strong>. We used the median to limit the influence of unusually long detours.</p>
         </div>
         <figure>
           <img src="images/access-gap.png" width="1440" height="1440" alt="Map of block groups within 15 minutes on foot, within 15 minutes only by straight line, or outside both cutoffs." loading="lazy" decoding="async">
@@ -227,7 +230,7 @@
       <div class="subsection" id="population">
         <div class="subsection-heading">
           <h3>Population in the gap</h3>
-          <p>We counted 202,129 residents within the 15 minute straight line radius and 124,895 within a 15 minute walk. The difference is <strong>77,234 residents</strong>, counting the whole population of each block group in the gap.</p>
+          <p>Figs 5a and 5b show the population inside each catchment and the difference between them. At 15 minutes, the straight line radius covers 202,129 residents and the walking catchment covers 124,895. The difference is <strong>77,234 residents</strong>, counting the whole population of each group in the gap.</p>
         </div>
         <div class="stacked-figures">
           <div>
@@ -239,7 +242,7 @@
                 <span class="figure-source">Datasets used: ACS 2020–2024 B01003, 2024 TIGER/Line, BART entrances, OpenStreetMap via BBBike</span>
               </figcaption>
             </figure>
-            <p class="figure-reading">We see here that there is a significant gap between the straight line time and true walking time! These are all residents that live within this access gap.</p>
+            <p class="figure-reading">The straight line catchment contains more residents at all five cutoffs.</p>
           </div>
           <div>
             <figure class="centered-visual">
@@ -252,7 +255,7 @@
                 <span class="figure-source">Datasets used: ACS 2020–2024 B01003, 2024 TIGER/Line, BART entrances, OpenStreetMap via BBBike</span>
               </figcaption>
             </figure>
-            <p class="figure-reading">Of the cutoffs we tested, the 20 minute gap had the most residents, at 83,934. The 15 minute gap is second, and is the cutoff time we are investigating for this project as it is commonly perceived as a "reasonable" walking time away. These gaps contain a 38.2% (15 minuts) and 29.3% (20 minute) difference, which is quite significant.</p>
+            <p class="figure-reading">The 20 minute gap has the most residents, at 83,934. The 15 minute gap accounts for 38.2% of the residents inside its straight line radius, compared with 29.3% at 20 minutes.</p>
           </div>
         </div>
       </div>
@@ -260,7 +263,7 @@
       <div class="subsection" id="vehicles">
         <div class="subsection-heading">
           <h3>Vehicle availability and walking time</h3>
-          <p>We looked at block groups within a 45 minute walk. In our household-weighted fit, a 10 minute shorter walk to BART was associated with a <strong>6.5 percentage point increase</strong> in the share of households without a vehicle.</p>
+          <p>Fig 6 shows block groups within a 45 minute walk. In our household-weighted fit, a 10 minute shorter walk to BART was associated with a <strong>6.5 percentage point increase</strong> in the share of households without a vehicle. Fig 7 estimates the number of residents in those households at each gap cutoff.</p>
         </div>
         <div class="split evidence">
           <div class="finding">
@@ -276,9 +279,9 @@
             </figcaption>
           </figure>
         </div>
-        <p class="figure-reading">We see a clear negative correlation here - as walking time increases, households without a vehicle decreases.</p>
+        <p class="figure-reading">Block groups farther from BART tend to have a lower share of households without a vehicle. The fitted line describes an association between block-group averages.</p>
         <details class="explorer">
-          <summary>Plots by station</summary>
+          <summary>Plots by station (Fig 6b)</summary>
           <figure class="wide-figure">
             <img src="images/vehicle-per-station.png" width="1830" height="1534" alt="Eleven small scatterplots of vehicle availability and walking time, split by the nearest BART station." loading="lazy" decoding="async">
             <ul class="figure-key" aria-label="Chart legend">
@@ -334,10 +337,11 @@
             <span class="figure-source">Datasets used: BART entrances, OpenStreetMap via BBBike</span>
           </figcaption>
         </figure>
-        <p class="figure-reading">The close-ups show where paths cross major roads near an entrance. A crossing delay can make a different route or entrance quicker, or much much slower.</p>
+        <p class="figure-reading">The close-ups in Fig 8 show where paths cross major roads near an entrance. The additional cost can change which route or entrance the model chooses.</p>
       </div>
       <div class="subsection" id="explore">
         <div class="subsection-heading"><h3>Interactive maps</h3></div>
+        <p>Compare the selected cutoff in Fig 9a with the five-minute walking-time bands in Fig 9b. Fig 9c shows how the population in the gap is distributed across the study area.</p>
         <div class="walking-maps">
           <figure class="interactive-map" data-map-controls>
             <h4 class="figure-title" id="walking-cutoff-title">Walking time cutoffs</h4>
@@ -397,8 +401,8 @@
             <span class="figure-source">Datasets used: ACS 2020–2024 B01003, 2024 TIGER/Line, BART entrances, OpenStreetMap via BBBike</span>
           </figcaption>
         </figure>
-        <p class="figure-reading">Tall blocks show where more residents are affected, even when the block group covers a small area. Hover or tap to see the census block-group ID and population.</p></br>
-        <p>A 15 minute radius overstates walking access to BART for a large share of the people it claims to serve. 56 of the 163 block groups, or 77,234 residents, inside the straight line radius are more than a 15 minute walk away. The gap is concentrated near Coliseum, West Oakland and Lake Merritt, where a lot of people live. It also includes 5,905 households without a vehicle, about 16,900 residents, who rely most on walking to reach the station. Because households without a vehicle become more common closer to BART, these are the residents for whom the extra 4.8 minute median walk makes the largest impact. These numbers are also a lower bound. That being said, these insights are impacted by dark data and need more research, which leads us to our limitations and future work.</p>
+        <p class="figure-reading">Tall blocks in Fig 9c show where more residents are affected, even when the block group covers a small area. Hover or tap to see the census block-group ID and population.</p>
+        <p>Fig 4 shows how a 15 minute radius overstates walking access to BART. The 56 block groups in the baseline gap contain an estimated 77,234 residents and 5,905 households without a vehicle. The additional 4.8 minutes is the median across those block groups, with each group represented by one starting point. These estimates can help identify where to investigate pedestrian connections. How residents actually reach the station remains a question for trip or survey data.</p>
       </div>
     </section>
 
@@ -414,10 +418,19 @@
       </ol>
     </section>
 
-    <section class="section" id="repro" aria-labelledby="ai-title">
+    <section class="section" id="repro" aria-labelledby="repro-title">
+      <header class="section-header">
+        <h2 id="repro-title">Reproducibility</h2>
+        <p>Install the packages in <code>requirements.txt</code> in a Python 3.12 environment. The instructions are detailed in the readme. <br><br>The notebook loads data from <code>data/raw/</code> and saves cleaned data in <code>data/processed/</code>. <br><br>The website is in <code>docs/</code>, and the interactive maps and their Python and JavaScript helpers are in <code>docs/maps/</code>. The JavaScript helpers and parts of the interactive maps were assissted with AI.</p>
+
+        <p><a href="https://github.com/pdtxie/cyplan">Repository</a></p>
+      </header>
+    </section>
+
+    <section class="section" id="ai-disclosure" aria-labelledby="ai-title">
       <header class="section-header">
         <h2 id="ai-title">AI disclosure</h2>
-        <p>We used generative AI to help find public sources and revise Python and figures, including formatting, rendering and helping produce some of the interactive visualisations. The coding of the website was AI assisted.<br><br><strong>The website was fully designed by us! No AI used in the drafting or design of the website, and all analysis and text were written by us.</strong></p>
+        <p>We used generative AI to help find public sources and revise Python and figures, including formatting, rendering and helping produce some of the interactive visualisations. We also used AI to implement the website layout.<br><br><strong>The website was fully designed by us! No AI was used in the design/styling, or the explanations and analysis.</strong></p>
       </header>
     </section>
   </main>
