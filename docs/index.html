@@ -143,7 +143,7 @@
   line distances were simple enough to calculate, we used a walking speed of 75m/min (4.5km/hr) to calculate the
   radiuses.</p>
 
-          <p>A note on walking time: we used the studies outlined on the Wikipedia page to pick 4.5km/hr as a comfortable walking speed for urban study purposes. The study found that humans tend to walk near the speed that minimises gross cost of transport/energy, which is around 4.4km/hr. The Transport for London Urban Design manual recommended 4.8km/hr in their methodology, so we chose 4.5km/hr as a nice middle group.</p>
+          <p>A note on walking time: we used the studies outlined on the Wikipedia page to pick 4.5km/hr as a comfortable walking speed for urban study purposes. The study found that humans tend to walk near the speed that minimises gross cost of transport/energy, which is around 4.4km/hr. The Transport for London Urban Design manual recommended 4.8km/hr in their methodology, so we chose 4.5km/hr as a nice middle ground.</p>
 
           <p class="source-note"><a href="https://en.wikipedia.org/wiki/Preferred_walking_speed">Preferred walking speed Wikipedia</a></p>
       </header>
@@ -245,7 +245,7 @@
             <figure class="centered-visual">
               <img src="images/gap-residents.png" width="937" height="409" alt="Estimated residents in gap block groups at 10, 15, 20, 30, and 45 minutes." loading="lazy" decoding="async">
               <ul class="figure-key" aria-label="Chart legend">
-                <li><span class="key-mark" style="--key-color: #2171b5" aria-hidden="true"></span>Residents in the gap (people)</li>
+                <li><span class="key-mark" style="--key-color: #0d57a1" aria-hidden="true"></span>Residents in the gap (people)</li>
               </ul>
               <figcaption>
                 Fig 5b. Number of residents within the gap for each walking time away.
@@ -297,7 +297,7 @@
           <figure class="centered-visual">
             <img src="images/gap-no-vehicle-residents.png" width="937" height="409" alt="Bar chart of approximate residents in gap block groups who live in households without a vehicle, including about 16,900 at 15 minutes." loading="lazy" decoding="async">
             <ul class="figure-key" aria-label="Chart legend">
-              <li><span class="key-mark" style="--key-color: #2171b5" aria-hidden="true"></span>Estimated residents (people)</li>
+              <li><span class="key-mark" style="--key-color: #0d57a1" aria-hidden="true"></span>Estimated residents (people)</li>
             </ul>
             <figcaption>
               Fig 7. Estimated number of residents without a vehicle, in the gap, for each walking time away. Multiplied vehicle availability with the residents in the gap.
@@ -334,7 +334,7 @@
             <span class="figure-source">Datasets used: BART entrances, OpenStreetMap via BBBike</span>
           </figcaption>
         </figure>
-        <p class="figure-reading">The close-ups show where paths cross major roads near an entrance. A crossing delay can make a different route or entrance quicker.</p>
+        <p class="figure-reading">The close-ups show where paths cross major roads near an entrance. A crossing delay can make a different route or entrance quicker, or much much slower.</p>
       </div>
       <div class="subsection" id="explore">
         <div class="subsection-heading"><h3>Interactive maps</h3></div>
@@ -405,11 +405,11 @@
     <section class="section" id="limits" aria-labelledby="next-title">
       <header class="section-header">
         <h2 id="next-title">Limitations and future work</h2>
-        <p>One point stands in for each block group, which means a lot of granularity and individual data is lost. Also, walking speed is fixed, the mapped network can miss crossings, and the model covers walking access only.</p>
+        <p>One point stands in for each block group, which means a lot of granularity and individual data is lost. Also, walking speed is fixed, the mapped network can miss crossings, and the model covers walking access only. There is not enough data on how well roads are constructed, and how noisy/polluted on certain roadways.</p>
       </header>
       <ol class="next-list">
-        <li><h3>Where walks start</h3><p>We would like to explore exact locations within each block group to test how its position relative to the cutoff varies. This especially impacts large blocks, which can be found near West Oakland, Fruitvale, and Coliseum.</p></li>
-        <li><h3>How long crossings take</h3><p>We would like to use observed wait times, sidewalk conditions, and crossing inventories to test which delays change the route. Additionally, we can explore how accessibilit needs, construction, and potential weather conditions related to El Niño can impact access to BART.</p></li>
+        <li><h3>Point locations and groups</h3><p>We would like to explore exact locations within each block group to test how its position relative to the cutoff varies. This especially impacts large blocks, which can be found near West Oakland, Fruitvale, and Coliseum.</p></li>
+        <li><h3>Crossings and accessibility</h3><p>We would like to use observed wait times, sidewalk conditions, and crossing inventories to test which delays change the route. Additionally, we can explore how accessibilit needs, construction, and potential weather conditions related to El Niño can impact access to BART.</p></li>
         <li><h3>Other ways to reach BART</h3><p>We would like to see how other transporation methods may increase or decrease access to BART. For example, while buses may seem to decrease time to BART, it may be that due to walking to/from bus stops and potential delays on the road, utilizing public transportation to get to the stations themselves may actually increase transit time. That being said, we need to recognize the ability for public transportation to help people with accessibility needs.</p></li>
       </ol>
     </section>
@@ -417,7 +417,7 @@
     <section class="section" id="repro" aria-labelledby="ai-title">
       <header class="section-header">
         <h2 id="ai-title">AI disclosure</h2>
-        <p>We used generative AI to help find public sources and revise Python and figures. The coding of the website was AI assisted.<br><br><strong>The website design is fully human - no AI used in the drafting, design, or text in the website.</strong></p>
+        <p>We used generative AI to help find public sources and revise Python and figures, including formatting, rendering and helping produce some of the interactive visualisations. The coding of the website was AI assisted.<br><br><strong>The website was fully designed by us! No AI used in the drafting or design of the website, and all analysis and text were written by us.</strong></p>
       </header>
     </section>
   </main>

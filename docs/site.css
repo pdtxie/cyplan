@@ -176,7 +176,7 @@ tbody tr:last-child { font-weight: 680; }
 
 .explorer { margin-top: 1.2rem; border-block: 1px solid var(--rule); }
 .explorer summary { padding-block: .95rem; font-weight: 640; cursor: pointer; }
-.explorer figure { width: min(100%, 900px); margin-bottom: 1.2rem; }
+.explorer figure { width: min(100%, 900px); margin: 0 auto 1.2rem; }
 .interactive-map { margin-bottom: clamp(2rem, 5vw, 4rem); }
 .interactive-map iframe { display: block; width: 100%; height: clamp(25rem, 58vw, 40rem); border: 1px solid var(--rule); }
 .walking-maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--column-gap); }
