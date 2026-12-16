@@ -188,6 +188,10 @@
             <p>We used ACS B25044 to calculate the share of households without a vehicle and fit a line against walking time. The main fit and indicator maps used the same 359 block groups within a 45 minute walk. We weighted the fit by household count so larger groups contributed in proportion to the households they represent, then checked the fit with all 451 groups. For the station plots, we ran the search separately for each station's entrances and assigned each group to the station with the shortest walk.</p>
             <p>For the density map in the notebook, we joined the TIGER/Line land area field (ALAND) by GEOID and divided the ACS B01003 population by the group's land area in square kilometres. We used land area so water did not count towards density. The 18 groups above the 95th percentile share the darkest colour so the rest of the map is easier to read.</p>
           </div>
+          <div>
+            <h3>Validating results</h3>
+            <p>We checked the routing in three ways. First, our counts reconcile: residents within the straight-line radius equal residents within the walk plus residents in the gap (202,129 = 124,895 + 77,234). Second, we compared our walking times with Google Maps walking directions for 10 block groups, five in the 15 minute gap and five inside it, each near a different station. The median difference was 0.0 minutes and no block group differed by more than 2 minutes. In 9 of the 10, Google agreed on which side of the 15 minute cutoff the block group fell; the exception (Ashby) was 15.1 minutes in our model and 15 in Google's. The comparison is in <code>data/processed/google-maps-check.csv</code>. Third, the crossing and major-road runs act as a sensitivity test: the gap grows from 56 to 66 block groups, so our baseline is a conservative estimate.</p>
+          </div>
         </div>
         <div class="entrances figure-column">
           <figure>
@@ -224,7 +228,7 @@
           </figcaption>
         </figure>
       </div>
-      <p class="figure-reading">We see many dark blue groups clustered in areas near Coliseum, West Oakland, Lake Merritt, which are also areas that have a larger population. This is significant since a large number of people are misrepresented by the straight-line distance to BART. For further analysis, we'd like to see economic patterns of citizens in these areas to explore the impact of having misrepresented access to BART.</p>
+      <p class="figure-reading">We wanted to produce this visualization to see the blocks where 15 minutes by walking-distance doesn't align with 15 minutes via straight line only. We see many dark blue groups clustered in areas near Coliseum, West Oakland, Lake Merritt, which are also areas that have a larger population. This is significant since a large number of people are misrepresented by the straight-line distance to BART. For further analysis, we'd like to see economic patterns of citizens in these areas to explore the impact of having misrepresented access to BART.</p>
 
       <div class="subsection" id="population">
         <div class="subsection-heading">
@@ -254,7 +258,7 @@
                 <span class="figure-source">Datasets used: ACS 2020–2024 B01003, 2024 TIGER/Line, BART entrances, OpenStreetMap via BBBike</span>
               </figcaption>
             </figure>
-            <p class="figure-reading">The 20 minute gap has the most residents, at 83,934. The 15 minute gap accounts for 38.2% of the residents inside its straight line radius, compared with 29.3% at 20 minutes.</p>
+            <p class="figure-reading">We wanted to produce these visualizations to see the amount of people in the walking-distance gap exactly, and to visualize which time-band the majority of them lie in. The 20 minute gap has the most residents, at 83,934. The 15 minute gap accounts for 38.2% of the residents inside its straight line radius, compared with 29.3% at 20 minutes.</p>
           </div>
         </div>
       </div>
@@ -278,7 +282,7 @@
             </figcaption>
           </figure>
         </div>
-        <p class="figure-reading">Block groups farther from BART tend to have a lower share of households without a vehicle. The fitted line describes an association between block-group averages.</p>
+        <p class="figure-reading">We wanted to produce this visualization to see if there was a pattern between vehicle accessibility and distance to BART without relying on complex regression model outputs and their math. Block groups farther from BART tend to have a lower share of households without a vehicle. The fitted line describes an association between block-group averages.</p>
         <details class="explorer">
           <summary>Plots by station (Fig 6b)</summary>
           <figure class="wide-figure">
@@ -306,7 +310,7 @@
               <span class="figure-source">Datasets used: ACS 2020–2024 B01003 and B25044, 2024 TIGER/Line, BART entrances, OpenStreetMap via BBBike</span>
             </figcaption>
           </figure>
-          <p class="figure-reading">We estimate about 16,900 residents at 15 minutes. We used each block group's share of households without a vehicle as a proxy for its share of residents without a vehicle, which assumes similar household sizes.</p>
+          <p class="figure-reading">Similar to above, we wanted to produce this visualization to see how vehicle access compares across walking-time bands. We estimate about 16,900 residents at 15 minutes. We used each block group's share of households without a vehicle as a proxy for its share of residents without a vehicle, which assumes similar household sizes.</p>
         </div>
       </div>
 
@@ -336,7 +340,7 @@
             <span class="figure-source">Datasets used: BART entrances, OpenStreetMap via BBBike</span>
           </figcaption>
         </figure>
-        <p class="figure-reading">The close-ups in Fig 8 show where paths cross major roads near an entrance. The additional cost can change which route or entrance the model chooses.</p>
+        <p class="figure-reading">We wanted to produce this visualization to show where paths cross major roads near an entrance. The additional cost can change which route or entrance the model chooses.</p>
       </div>
       <div class="subsection" id="explore">
         <div class="subsection-heading"><h3>Interactive maps</h3></div>
@@ -401,7 +405,8 @@
           </figcaption>
         </figure>
         <p class="figure-reading">Tall blocks in Fig 9c show where more residents are affected, even when the block group covers a small area. Hover or tap to see the census block-group ID and population.</p>
-        <p>Fig 4 shows how a 15 minute radius overstates walking access to BART. The 56 block groups in the baseline gap contain an estimated 77,234 residents and 5,905 households without a vehicle. The additional 4.8 minutes is the median across those block groups, with each group represented by one starting point. These estimates can help identify where to investigate pedestrian connections. How residents actually reach the station remains a question for trip or survey data.</p>
+        <p>Fig 4 shows how a 15 minute radius overstates walking access to BART. The 56 block groups in the baseline gap contain an estimated 77,234 residents and 5,905 households without a vehicle. The additional 4.8 minutes is the median across those block groups, with each group represented by one starting point. These estimates can help identify where to investigate pedestrian connections. How residents actually reach the station remains a question for trip or survey data.</p><br>
+        <p>These results were not suprising to us. Given the geometry of how streets lie in relation to a birds-eye view, we knew that there would be a gap between straight-line distance and walking-time, which motivated our original study. We also expected vehicle possession to decrese as walking distance decreased, which makes sense as people living closest to BART stations would utilize public transit more often.</p>
       </div>
     </section>
 

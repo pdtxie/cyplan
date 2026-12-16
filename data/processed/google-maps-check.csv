@@ -1,0 +1,11 @@
+group,GEOID,station,ours_min,google_min,diff_min,ours_m,google_m,diff_m,same_side_of_15
+gap,060014238003,Rockridge,18.0,16,2.0,1347,1287,60,True
+gap,060014231003,North Berkeley,19.7,20,-0.3,1478,1448,30,True
+gap,060014234003,Ashby,15.1,15,0.1,1132,1127,5,False
+gap,060014012001,MacArthur,18.7,17,1.7,1401,1287,114,True
+gap,060014060004,Lake Merritt,16.2,17,-0.8,1217,1287,-70,True
+inside,060014224002,Downtown Berkeley,6.9,7,-0.1,521,483,38,True
+inside,060014037011,19th St/Oakland,13.0,15,-2.0,974,966,8,True
+inside,060014034012,Lake Merritt,10.5,10,0.5,788,644,144,True
+inside,060014034022,12th St/Oakland,8.8,10,-1.2,661,644,17,True
+inside,060014010004,MacArthur,4.8,4,0.8,363,322,41,True
