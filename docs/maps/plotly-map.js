@@ -2,6 +2,9 @@ const payload = JSON.parse(document.getElementById('map-data').textContent);
 const plot = document.getElementById('map');
 const mapOrigin = location.origin === 'null' ? '*' : location.origin;
 const indicator = new URLSearchParams(location.search).get('indicator');
+const inter = new FontFace('Inter', 'url(../fonts/inter.woff2)', {weight: '100 900'});
+document.fonts.add(inter);
+const fontReady = inter.load().catch(() => {});
 const layout = {
   map: {
     center: payload.center,
@@ -9,6 +12,7 @@ const layout = {
     style: 'https://basemaps.cartocdn.com/gl/positron-nolabels-gl-style/style.json',
   },
   margin: {t: 0, r: 0, b: 0, l: 0},
+  font: {family: 'Inter, sans-serif', weight: 400},
   showlegend: false,
 };
 const config = {responsive: true, displayModeBar: false, scrollZoom: true};
@@ -20,7 +24,7 @@ function mapLayer(trace) {
 if (payload.cutoffs) {
   let cutoff = 15;
   const layers = payload.cutoffs[cutoff];
-  const ready = Plotly.newPlot(plot, [...layers.map(mapLayer), payload.stations], layout, config);
+  const ready = fontReady.then(() => Plotly.newPlot(plot, [...layers.map(mapLayer), payload.stations], layout, config));
   const number = new Intl.NumberFormat('en-US');
 
   function report(minutes) {
@@ -46,5 +50,5 @@ if (payload.cutoffs) {
 } else {
   const trace = Object.hasOwn(payload.indicators, indicator)
     ? payload.indicators[indicator] : payload.indicators.walk;
-  Plotly.newPlot(plot, [mapLayer(trace), payload.stations], layout, config);
+  fontReady.then(() => Plotly.newPlot(plot, [mapLayer(trace), payload.stations], layout, config));
 }

@@ -1,4 +1,7 @@
+from base64 import b64encode
+from functools import lru_cache
 import json
+from pathlib import Path
 import re
 
 import plotly.graph_objects as go
@@ -23,6 +26,15 @@ HOVER = ("<b>%{customdata[0]}</b> (nearest station)<br>"
          "Population: %{customdata[2]:,.0f}<br>"
          "Households with no vehicle: %{customdata[3]:.1f}%"
          "<extra></extra>")
+
+
+@lru_cache(maxsize=1)
+def inter_font_style():
+    """Embed the site font in notebook outputs and standalone maps."""
+    font = Path(__file__).resolve().parents[1] / "fonts" / "inter.woff2"
+    encoded = b64encode(font.read_bytes()).decode("ascii")
+    return ("<style>@font-face{font-family:Inter; font-weight:100 900; "
+            f"src:url(data:font/woff2;base64,{encoded}) format('woff2');}}</style>")
 
 
 def prepare(study):
@@ -66,6 +78,7 @@ def finish(fig, data, title, caption, path, top=60):
                   "center": {"lat": (south + north) / 2, "lon": (west + east) / 2}}
     fig.update_layout(
         title={"text": title, "x": 0.01},
+        font={"family": "Inter, sans-serif", "weight": 400},
         margin={"l": 10, "r": 10, "t": top, "b": 90},
         height=750,
         **{map_layout_key: map_layout},
@@ -74,7 +87,8 @@ def finish(fig, data, title, caption, path, top=60):
                        x=0, y=0, yshift=-10, xanchor="left", yanchor="top",
                        align="left", showarrow=False, font={"size": 11})
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.write_html(path, include_plotlyjs="cdn")
+    html = fig.to_html(include_plotlyjs="cdn")
+    path.write_text(html.replace("<head>", f"<head>\n{inter_font_style()}", 1), encoding="utf-8")
     return fig
 
 

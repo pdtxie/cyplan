@@ -43,8 +43,8 @@ def plot_crossings(graph, entrances, closeup_route_edges, crossing_ways, major_r
     closeup_crossings = gpd.GeoSeries(crossing_ways, crs="EPSG:4326").to_crs(crs)
 
     closeup_locations = {
-        "Oakland · 40th Street / Walter Miles Way": (-122.266139, 37.829274),
-        "Berkeley · Allston Way": (-122.267791, 37.869440),
+        "Oakland (40th Street / Walter Miles Way)": (-122.266139, 37.829274),
+        "Berkeley (Allston Way)": (-122.267791, 37.869440),
     }
     closeup_lon, closeup_lat = zip(*closeup_locations.values())
     closeup_centers = gpd.GeoSeries(
@@ -85,7 +85,7 @@ def plot_crossings(graph, entrances, closeup_route_edges, crossing_ways, major_r
         loc="lower center", ncol=3, frameon=False, fontsize=9
     )
     closeup_fig.subplots_adjust(left=.025, right=.975, top=.92, bottom=.12, wspace=.075)
-    closeup_fig.savefig(images / "crossing-closeups.png", dpi=170)
+    closeup_fig.savefig(images / "crossing-closeups.png", dpi=220)
     return closeup_fig
 
 
@@ -131,5 +131,5 @@ def plot_downtown_entrances(graph, entrances, folder, ns, images):
     entrance_ax.set_axis_off()
     entrance_ax.set_title("Downtown Berkeley BART", loc="left", fontsize=11, pad=7)
     entrance_fig.tight_layout(pad=0)
-    entrance_fig.savefig(images / "downtown-berkeley-entrances.png", dpi=190, bbox_inches="tight")
+    entrance_fig.savefig(images / "downtown-berkeley-entrances.png", dpi=220, bbox_inches="tight")
     return entrance_fig

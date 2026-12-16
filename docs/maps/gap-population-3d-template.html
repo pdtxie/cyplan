@@ -7,7 +7,7 @@
 <style>
   :root {
     color-scheme: light;
-    font: 15px/1.4 system-ui, sans-serif;
+    font: 400 15px/1.4 Inter, sans-serif;
     color: #222d35;
     background: #fff;
   }
@@ -155,7 +155,7 @@
       ctx.stroke();
     }
 
-    ctx.font = '600 11.5px system-ui, sans-serif';
+    ctx.font = '600 11.5px Inter, sans-serif';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#202b33';
     ctx.strokeStyle = '#fff';
@@ -292,6 +292,7 @@
   });
   new ResizeObserver(requestRender).observe(canvas);
   selectCutoff();
+  document.fonts.load('600 11.5px Inter').then(requestRender);
 })();
 </script>
 </body>
