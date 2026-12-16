@@ -213,7 +213,6 @@
           <p class="stat"><strong>56</strong><span> of 163</span></p>
           <p class="stat-label">block groups within the 15 minute straight line radius were more than a 15 minute walk from BART.</p>
           <p class="explanation">For those groups, walking along the street network added a median of <strong>4.8 minutes</strong>.</p>
-          <!-- Add a local example of a detour here. -->
         </div>
         <figure>
           <img src="images/access-gap.png" width="1440" height="1440" alt="Map of block groups within 15 minutes on foot, within 15 minutes only by straight line, or outside both cutoffs." loading="lazy" decoding="async">
@@ -223,7 +222,7 @@
           </figcaption>
         </figure>
       </div>
-      <p class="figure-reading">We see many dark blue groups clustered in areas near Coliseum, West Oakland, Lake Merritt, which are also areas that have a larger population.</p>
+      <p class="figure-reading">We see many dark blue groups clustered in areas near Coliseum, West Oakland, Lake Merritt, which are also areas that have a larger population. This is significant since a large number of people are misrepresented by the straight-line distance to BART. For further analysis, we'd like to see economic patterns of citizens in these areas to explore the impact of having misrepresented access to BART.</p>
 
       <div class="subsection" id="population">
         <div class="subsection-heading">
@@ -253,7 +252,7 @@
                 <span class="figure-source">Datasets used: ACS 2020–2024 B01003, 2024 TIGER/Line, BART entrances, OpenStreetMap via BBBike</span>
               </figcaption>
             </figure>
-            <p class="figure-reading">Of the cutoffs we tested, the 20 minute gap had the most residents, at 83,934. The 15 minute gap is second, and is the cutoff time we are investigating for this project as it is commonly perceived as a "reasonable" walking time away.</p>
+            <p class="figure-reading">Of the cutoffs we tested, the 20 minute gap had the most residents, at 83,934. The 15 minute gap is second, and is the cutoff time we are investigating for this project as it is commonly perceived as a "reasonable" walking time away. These gaps contain a 38.2% (15 minuts) and 29.3% (20 minute) difference, which is quite significant.</p>
           </div>
         </div>
       </div>
@@ -398,19 +397,20 @@
             <span class="figure-source">Datasets used: ACS 2020–2024 B01003, 2024 TIGER/Line, BART entrances, OpenStreetMap via BBBike</span>
           </figcaption>
         </figure>
-        <p class="figure-reading">Tall blocks show where more residents are affected, even when the block group covers a small area. Hover or tap to see the census block-group ID and population.</p>
+        <p class="figure-reading">Tall blocks show where more residents are affected, even when the block group covers a small area. Hover or tap to see the census block-group ID and population.</p></br>
+        <p>A 15 minute radius overstates walking access to BART for a large share of the people it claims to serve. 56 of the 163 block groups, or 77,234 residents, inside the straight line radius are more than a 15 minute walk away. The gap is concentrated near Coliseum, West Oakland and Lake Merritt, where a lot of people live. It also includes 5,905 households without a vehicle, about 16,900 residents, who rely most on walking to reach the station. Because households without a vehicle become more common closer to BART, these are the residents for whom the extra 4.8 minute median walk makes the largest impact. These numbers are also a lower bound. That being said, these insights are impacted by dark data and need more research, which leads us to our limitations and future work.</p>
       </div>
     </section>
 
     <section class="section" id="limits" aria-labelledby="next-title">
       <header class="section-header">
         <h2 id="next-title">Limitations and future work</h2>
-        <p>One point stands in for each block group. Walking speed is fixed, the mapped network can miss crossings, and the model covers walking access only.</p>
+        <p>One point stands in for each block group, which means a lot of granularity and individual data is lost. Also, walking speed is fixed, the mapped network can miss crossings, and the model covers walking access only.</p>
       </header>
       <ol class="next-list">
-        <li><h3>Where walks start</h3><p>Use residential locations within a block group to test how its position relative to the cutoff varies.</p></li>
-        <li><h3>How long crossings take</h3><p>Use observed wait times, sidewalk conditions, and crossing inventories to test which delays change the route.</p></li>
-        <li><h3>Other ways to reach BART</h3><p>Compare walking with biking and bus connections for households near the edge of the catchment.</p></li>
+        <li><h3>Where walks start</h3><p>We would like to explore exact locations within each block group to test how its position relative to the cutoff varies. This especially impacts large blocks, which can be found near West Oakland, Fruitvale, and Coliseum.</p></li>
+        <li><h3>How long crossings take</h3><p>We would like to use observed wait times, sidewalk conditions, and crossing inventories to test which delays change the route. Additionally, we can explore how accessibilit needs, construction, and potential weather conditions related to El Niño can impact access to BART.</p></li>
+        <li><h3>Other ways to reach BART</h3><p>We would like to see how other transporation methods may increase or decrease access to BART. For example, while buses may seem to decrease time to BART, it may be that due to walking to/from bus stops and potential delays on the road, utilizing public transportation to get to the stations themselves may actually increase transit time. That being said, we need to recognize the ability for public transportation to help people with accessibility needs.</p></li>
       </ol>
     </section>
 
